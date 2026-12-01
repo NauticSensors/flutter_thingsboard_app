@@ -20,6 +20,7 @@ import 'package:thingsboard_app/modules/profile/widget/tb_bottom_sheet_builder.d
 import 'package:thingsboard_app/modules/profile/widget/tb_country_picker.dart';
 import 'package:thingsboard_app/modules/profile/widget/tb_drop_down_text_field.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
+import 'package:thingsboard_app/utils/app_languages.dart';
 import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/utils/ui/visibility_widget.dart';
@@ -526,8 +527,9 @@ Future<void> _saveProfile(
   final additionalInfoForm = form.control('additionalInfo') as FormGroup;
   newUser.additionalInfo!['homeDashboardHideToolbar'] =
       additionalInfoForm.control('homeDashboardHideToolbar').value;
-  newUser.additionalInfo!['lang'] =
-      (additionalInfoForm.control('lang').value as Locale).toString();
+  newUser.additionalInfo!['lang'] = profileLanguageOf(
+    additionalInfoForm.control('lang').value as Locale,
+  );
   newUser.additionalInfo!['unitSystem'] =
       (additionalInfoForm.control('unitSystem').value as UnitSystems).name
           .toUpperCase();

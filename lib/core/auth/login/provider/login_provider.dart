@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:developer';
 
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:thingsboard_app/core/auth/login/models/login_state.dart';
 import 'package:thingsboard_app/core/auth/oauth2/i_oauth2_client.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
+import 'package:thingsboard_app/utils/app_languages.dart';
 import 'package:thingsboard_app/utils/services/communication/events/user_loaded_event.dart';
 import 'package:thingsboard_app/utils/services/communication/i_communication_service.dart';
 import 'package:thingsboard_app/utils/services/device_info/i_device_info_service.dart';
@@ -87,19 +87,16 @@ class Login extends _$Login {
     );
 
     final userInfo = await _tbClient.getUserService().getUser();
-    final lang = userInfo.additionalInfo?['lang'];
-    final langStr = lang?.toString();
-    final locale = S.delegate.supportedLocales.firstWhereOrNull(
-      (l) => l.toString() == langStr || l.languageCode == langStr,
+    final profileLanguage = appLanguageFromProfile(
+      userInfo.additionalInfo?['lang']?.toString(),
     );
 
     // BlueStar: without a language in the profile, follow the phone as the
     // login screen does. Upstream switches to English here.
     await S.load(
-      locale ??
-          basicLocaleListResolution(
+      profileLanguage ??
+          appLanguageForDevice(
             WidgetsBinding.instance.platformDispatcher.locales,
-            S.delegate.supportedLocales,
           ),
     );
 
