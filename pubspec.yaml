@@ -127,6 +127,9 @@ dependency_overrides:
 flutter:
   uses-material-design: true
   config:
+    # UIScene is adopted by hand; the tool only reads ios/Runner/Info.plist (we have
+    # Info-Debug/Info-Release) and would warn on every build.
+    enable-uiscene-migration: false
     # The 1.8 line keeps CocoaPods for its iOS plugins.
     enable-swift-package-manager: false
   assets:
