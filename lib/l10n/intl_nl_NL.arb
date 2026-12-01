@@ -530,5 +530,10 @@
   "noDevicesFound": "Geen apparaten gevonden",
   "noAuditLogsFound": "Geen auditlogs gevonden",
   "imageSavedToGallery": "Opgeslagen in de 'Afbeeldingengalerij' van het platform",
-  "failedToSaveImage": "Afbeelding opslaan mislukt"
+  "failedToSaveImage": "Afbeelding opslaan mislukt",
+  "menuScan": "Scan",
+  "scannerStart": "Start",
+  "scannerStop": "Stop",
+  "closeAppTitle": "App afsluiten?",
+  "closeAppMessage": "Bevestig om de app af te sluiten."
 }

@@ -10,6 +10,7 @@ import 'package:thingsboard_app/modules/alarm/presentation/bloc/activity/alarm_a
 import 'package:thingsboard_app/modules/alarm/presentation/bloc/activity/alarm_activity_events.dart';
 import 'package:thingsboard_app/modules/alarm/presentation/widgets/assignee/user_info_avatar_widget.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
+import 'package:thingsboard_app/utils/time_ago_languages.dart';
 import 'package:thingsboard_app/utils/ui/tb_alert_dialog.dart';
 import 'package:thingsboard_app/utils/ui/ui_utils.dart';
 import 'package:timeago/timeago.dart' as timeago;
@@ -156,7 +157,10 @@ class _UserCommentState extends State<UserCommentWidget> {
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  timeago.format(DateTime.now().subtract(diff)),
+                  timeago.format(
+                    DateTime.now().subtract(diff),
+                    locale: timeAgoLocaleOf(context),
+                  ),
                   style: TbTextStyles.bodyMedium.copyWith(
                     color: Colors.black.withValues(alpha: .38),
                   ),

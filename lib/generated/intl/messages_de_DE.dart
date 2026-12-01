@@ -322,6 +322,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "clearLogs": MessageLookupByLibrary.simpleMessage("Protokoll löschen"),
     "cleared": MessageLookupByLibrary.simpleMessage("Gelöscht"),
     "close": MessageLookupByLibrary.simpleMessage("Schließen"),
+    "closeAppMessage": MessageLookupByLibrary.simpleMessage(
+      "Bestätigen Sie, um die App zu schließen.",
+    ),
+    "closeAppTitle": MessageLookupByLibrary.simpleMessage("App schließen?"),
     "codeVerificationFailed": MessageLookupByLibrary.simpleMessage(
       "Code-Verifizierung fehlgeschlagen!",
     ),
@@ -535,6 +539,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "markAsRead": MessageLookupByLibrary.simpleMessage("Als gelesen markieren"),
     "markSelectedNotificationsAsRead": m16,
+    "menuScan": MessageLookupByLibrary.simpleMessage("Scan"),
     "metricUnitSystem": MessageLookupByLibrary.simpleMessage("Metrisch"),
     "mfaProviderBackupCode": MessageLookupByLibrary.simpleMessage(
       "Backup-Code",
@@ -767,6 +772,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "scanLogs": MessageLookupByLibrary.simpleMessage("Scanprotokoll"),
     "scanLogsEntries": m31,
     "scanQrCode": MessageLookupByLibrary.simpleMessage("QR-Code scannen"),
+    "scannerStart": MessageLookupByLibrary.simpleMessage("Start"),
+    "scannerStop": MessageLookupByLibrary.simpleMessage("Stopp"),
     "scanningForSensors": MessageLookupByLibrary.simpleMessage(
       "Suche nach Sensoren...",
     ),

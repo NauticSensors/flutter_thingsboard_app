@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:thingsboard_app/config/routes/v2/routes_config/routes/ble_scanner_routes.dart';
+import 'package:thingsboard_app/config/routes/v2/routes_config/routes/referral_routes.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/modules/main/model/navigation_item_data.dart';
 import 'package:thingsboard_app/modules/notification/widgets/notification_icon.dart';
@@ -33,6 +35,9 @@ class NavigationHelper {
       case 'dashboards':
         return s.dashboards(2);
     }
+    // BlueStar's own pages: the server sends one label for every language.
+    if (path == BleScannerRoutes.bleScanner) return s.menuScan;
+    if (path == ReferralRoutes.referral) return s.referral;
     if (path == '/more') return s.more;
     if (path.contains('/profile')) return s.profile;
     return fallbackTitle;

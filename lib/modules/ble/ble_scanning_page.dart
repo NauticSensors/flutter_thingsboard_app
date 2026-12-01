@@ -198,7 +198,7 @@ class _BleScanningPageState extends State<BleScanningPage> {
                             ? _bleScanningService.startScanning
                             : null,
                     icon: const Icon(Icons.play_arrow),
-                    label: const Text('Start'),
+                    label: Text(S.of(context).scannerStart),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green,
                       foregroundColor: Colors.white,
@@ -214,7 +214,7 @@ class _BleScanningPageState extends State<BleScanningPage> {
                             ? _bleScanningService.stopScanning
                             : null,
                     icon: const Icon(Icons.stop),
-                    label: const Text('Stop'),
+                    label: Text(S.of(context).scannerStop),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.red,
                       foregroundColor: Colors.white,

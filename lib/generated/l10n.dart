@@ -3628,6 +3628,41 @@ class S {
       args: [],
     );
   }
+
+  /// `Scan`
+  String get menuScan {
+    return Intl.message('Scan', name: 'menuScan', desc: '', args: []);
+  }
+
+  /// `Start`
+  String get scannerStart {
+    return Intl.message('Start', name: 'scannerStart', desc: '', args: []);
+  }
+
+  /// `Stop`
+  String get scannerStop {
+    return Intl.message('Stop', name: 'scannerStop', desc: '', args: []);
+  }
+
+  /// `Close the app?`
+  String get closeAppTitle {
+    return Intl.message(
+      'Close the app?',
+      name: 'closeAppTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm to close the app.`
+  String get closeAppMessage {
+    return Intl.message(
+      'Confirm to close the app.',
+      name: 'closeAppMessage',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

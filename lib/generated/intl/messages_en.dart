@@ -315,6 +315,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "clearLogs": MessageLookupByLibrary.simpleMessage("Clear logs"),
     "cleared": MessageLookupByLibrary.simpleMessage("Cleared"),
     "close": MessageLookupByLibrary.simpleMessage("Close"),
+    "closeAppMessage": MessageLookupByLibrary.simpleMessage(
+      "Confirm to close the app.",
+    ),
+    "closeAppTitle": MessageLookupByLibrary.simpleMessage("Close the app?"),
     "codeVerificationFailed": MessageLookupByLibrary.simpleMessage(
       "Code verification failed!",
     ),
@@ -516,6 +520,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "markAllAsRead": MessageLookupByLibrary.simpleMessage("Mark all as read"),
     "markAsRead": MessageLookupByLibrary.simpleMessage("Mark as read"),
     "markSelectedNotificationsAsRead": m16,
+    "menuScan": MessageLookupByLibrary.simpleMessage("Scan"),
     "metricUnitSystem": MessageLookupByLibrary.simpleMessage("Metric"),
     "mfaProviderBackupCode": MessageLookupByLibrary.simpleMessage(
       "Backup code",
@@ -726,6 +731,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "scanLogs": MessageLookupByLibrary.simpleMessage("Scan Logs"),
     "scanLogsEntries": m31,
     "scanQrCode": MessageLookupByLibrary.simpleMessage("Scan QR code"),
+    "scannerStart": MessageLookupByLibrary.simpleMessage("Start"),
+    "scannerStop": MessageLookupByLibrary.simpleMessage("Stop"),
     "scanningForSensors": MessageLookupByLibrary.simpleMessage(
       "Scanning for sensors...",
     ),
