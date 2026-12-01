@@ -32,7 +32,6 @@ dependencies:
   device_info_plus: ^10.1.0
   geolocator: ^12.0.0
   geolocator_android: 4.6.1
-  material_design_icons_flutter: ^7.0.7296
   package_info_plus: ^8.0.0
   dart_jsonwebtoken: ^2.12.1
   crypto: ^3.0.3
@@ -126,6 +125,12 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
+  fonts:
+    # Material Design Icons, the version the ThingsBoard web UI uses
+    # (tool/generate_mdi_icons.py).
+    - family: MaterialDesignIcons
+      fonts:
+        - asset: assets/fonts/materialdesignicons-webfont.ttf
 
 flutter_launcher_icons:
   ### android config
