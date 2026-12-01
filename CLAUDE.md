@@ -39,6 +39,13 @@ fvm dart run intl_utils:generate
 
 `build_runner` herschrijft ook de hash in `login_provider.g.dart` en `noauth_provider.g.dart`, die upstream niet heeft bijgewerkt. Zet die twee terug als je ze niet hebt aangeraakt.
 
+### iOS
+
+- De app wordt gebouwd met Xcode 27 (iOS 27-SDK) en vraagt minimaal iOS 15.0. Daarvoor is Flutter 3.44.8 of nieuwer nodig: oudere versies roepen `lipo` aan op een manier die Xcode 27 weigert.
+- De app gebruikt de UIScene-levenscyclus (`FlutterSceneDelegate` in `Info-Debug.plist` en `Info-Release.plist`). Plugins en `TbWebAuthHandler` registreren in `AppDelegate.didInitializeImplicitFlutterEngine`; in `didFinishLaunchingWithOptions` is er nog geen venster of `FlutterViewController`.
+- Swift Package Manager staat uit (`flutter: config:` in `pubspec.yaml`); de iOS-plugins komen via CocoaPods. Draai `pod install` met `LANG=en_US.UTF-8`.
+- De MDI-iconen (`mdi:<naam>` van de server) komen uit `assets/fonts` en `lib/utils/ui/mdi_icons.g.dart`, gemaakt met `tool/generate_mdi_icons.py`.
+
 ## Configuratie
 
 De app leest zijn instellingen bij het bouwen uit een JSON-bestand met dart-defines. Kopieer `configs.sample.json` naar `configs.json` (staat in `.gitignore`) en vul de waarden in:
