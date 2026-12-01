@@ -465,5 +465,70 @@
         "type": "int"
       }
     }
-  }
+  },
+  "tenants": "Mandanten",
+  "noCustomersFound": "Keine Kunden gefunden",
+  "noAssetsFound": "Keine Assets gefunden",
+  "noTenantsFound": "Keine Mandanten gefunden",
+  "noDevicesFound": "Keine Geräte gefunden",
+  "noAuditLogsFound": "Keine Audit-Logs gefunden",
+  "imageSavedToGallery": "In der „Bildergalerie“ der Plattform gespeichert",
+  "failedToSaveImage": "Bild konnte nicht gespeichert werden",
+  "sensorScanner": "Sensorscanner",
+  "sensorScannerDescription": "Erfassen Sie Sensordaten direkt von Sensoren in der Nähe und laden Sie sie auf die Plattform hoch. Ideal, wenn keine Bridge vorhanden ist oder sie keine Netzwerkverbindung hat.",
+  "sensorScannerReady": "Sensorscanner bereit",
+  "scanningForSensors": "Suche nach Sensoren...",
+  "uploadingScanResults": "Scanergebnisse werden hochgeladen...",
+  "uploadCompletedSuccessfully": "Upload erfolgreich abgeschlossen",
+  "uploadFailed": "Upload fehlgeschlagen",
+  "errorOccurredDuringScanning": "Beim Scannen ist ein Fehler aufgetreten",
+  "sensorsFound": "{count} gefunden",
+  "@sensorsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scanLogs": "Scanprotokoll",
+  "noScanLogsYet": "Noch kein Scanprotokoll",
+  "startScanningToSeeLogs": "Starten Sie einen Scan, um hier das Protokoll zu sehen",
+  "clearLogs": "Protokoll löschen",
+  "scanLogsEntries": "{count} Einträge",
+  "@scanLogsEntries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "referral": "Weiterempfehlen",
+  "referralCode": "EMPFEHLUNGSCODE",
+  "referralCopy": "Kopieren",
+  "referralCopied": "Kopiert!",
+  "referralShare": "Teilen",
+  "referralScanQr": "Oder scannen Sie diesen QR-Code",
+  "referralCredit": "Guthaben",
+  "referralReferrals": "Empfehlungen",
+  "referralHowItWorks": "So funktioniert es",
+  "referralStep1": "Teilen Sie den Code mit einem anderen Bootseigner",
+  "referralStep2": "Führt das zu einer neuen Bestellung von mindestens 250 €, erhält diese Person 5 % Rabatt",
+  "referralStep3": "Sie erhalten 15 € Guthaben für eine künftige Bestellung",
+  "referralStep4": "Sie können bis zu 150 € Guthaben aufbauen",
+  "referralShareSubject": "NauticSensors-Empfehlungscode",
+  "referralShareText": "Erhalten Sie 5 % Rabatt bei NauticSensors mit diesem Code {code} {url}",
+  "@referralShareText": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "referralLoading": "Laden...",
+  "loginWelcomeTitle": "Willkommen bei BlueStar",
+  "loginWelcomeText": "Melden Sie sich an oder erstellen Sie ein Konto. Das geht mit Ihrer E\u2011Mail-Adresse oder direkt mit Ihrem Google- oder Microsoft-Konto.",
+  "loginOrCreateAccount": "Anmelden oder Konto erstellen"
 }

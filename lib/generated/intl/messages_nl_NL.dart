@@ -458,6 +458,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Laden van de lijst mislukt",
     ),
     "failedToPerformOperation": m15,
+    "failedToSaveImage": MessageLookupByLibrary.simpleMessage(
+      "Afbeelding opslaan mislukt",
+    ),
     "failureDetails": MessageLookupByLibrary.simpleMessage("Foutdetails"),
     "fatalApplicationErrorOccurred": MessageLookupByLibrary.simpleMessage(
       "Fatale applicatiefout opgetreden:",
@@ -482,6 +485,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "hours": MessageLookupByLibrary.simpleMessage("uren"),
     "hybridUnitSystem": MessageLookupByLibrary.simpleMessage("Hybride"),
     "imNotARobot": MessageLookupByLibrary.simpleMessage("Ik ben geen robot"),
+    "imageSavedToGallery": MessageLookupByLibrary.simpleMessage(
+      "Opgeslagen in de \'Afbeeldingengalerij\' van het platform",
+    ),
     "imperialUnitSystem": MessageLookupByLibrary.simpleMessage("Imperiaal"),
     "inactive": MessageLookupByLibrary.simpleMessage("Inactief"),
     "inactiveUserAlreadyExists": MessageLookupByLibrary.simpleMessage(
@@ -569,8 +575,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "noAlarmsFound": MessageLookupByLibrary.simpleMessage(
       "Geen alarmen gevonden",
     ),
+    "noAssetsFound": MessageLookupByLibrary.simpleMessage(
+      "Geen assets gevonden",
+    ),
+    "noAuditLogsFound": MessageLookupByLibrary.simpleMessage(
+      "Geen auditlogs gevonden",
+    ),
+    "noCustomersFound": MessageLookupByLibrary.simpleMessage(
+      "Geen klanten gevonden",
+    ),
     "noDashboardsFound": MessageLookupByLibrary.simpleMessage(
       "Geen dashboards gevonden",
+    ),
+    "noDevicesFound": MessageLookupByLibrary.simpleMessage(
+      "Geen apparaten gevonden",
     ),
     "noNotificationsFound": MessageLookupByLibrary.simpleMessage(
       "Geen meldingen gevonden",
@@ -579,6 +597,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Geen resultaten gevonden",
     ),
     "noScanLogsYet": MessageLookupByLibrary.simpleMessage("Nog geen scanlogs"),
+    "noTenantsFound": MessageLookupByLibrary.simpleMessage(
+      "Geen tenants gevonden",
+    ),
     "northAmerica": MessageLookupByLibrary.simpleMessage("Noord-Amerika"),
     "northAmericaRegionShort": MessageLookupByLibrary.simpleMessage(
       "N. Virginia",
@@ -810,6 +831,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Tenantbeheerder",
     ),
     "tenantProfile": MessageLookupByLibrary.simpleMessage("Tenantprofiel"),
+    "tenants": MessageLookupByLibrary.simpleMessage("Tenants"),
     "termsOfUse": MessageLookupByLibrary.simpleMessage("Gebruiksvoorwaarden"),
     "thisActionCannotBeUndone": MessageLookupByLibrary.simpleMessage(
       "Deze actie kan niet ongedaan worden gemaakt",

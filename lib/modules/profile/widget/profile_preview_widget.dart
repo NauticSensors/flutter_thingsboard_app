@@ -1,4 +1,3 @@
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localized_locales/flutter_localized_locales.dart';
 import 'package:go_router/go_router.dart';
@@ -14,6 +13,7 @@ import 'package:thingsboard_app/modules/more/profle_widget.dart';
 import 'package:thingsboard_app/modules/profile/model/unit_systems.dart';
 import 'package:thingsboard_app/modules/profile/widget/user_delete/user_delete_button.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
+import 'package:thingsboard_app/utils/app_languages.dart';
 import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 
@@ -183,24 +183,19 @@ class ProfilePreviewWidget extends HookConsumerWidget {
 }
 
 List<Locale> getAllLanguages(BuildContext context) {
-  final List<Locale> fixedList = List.from(S.delegate.supportedLocales);
-  fixedList.removeWhere((e) => e.languageCode == 'zh' && e.countryCode == null);
-
-  return fixedList;
+  return List.of(appLanguages);
 }
 
 String getLocalizedLanguageName(Locale locale, BuildContext context) {
-  return LocaleNamesLocalizationsDelegate.nativeLocaleNames[locale
-          .toString()] ??
-      'Unknown language';
+  return nativeNameOf(
+    locale,
+    LocaleNamesLocalizationsDelegate.nativeLocaleNames,
+  );
 }
 
 Locale getCurrentLocale(BuildContext context, User user) {
-  final locale = S.delegate.supportedLocales.firstWhereOrNull(
-    (l) => l.toString() == user.additionalInfo?['lang']?.toString(),
-  );
-
-  return locale ?? Localizations.localeOf(context);
+  return appLanguageFromProfile(user.additionalInfo?['lang']?.toString()) ??
+      appLanguageForDevice([Localizations.localeOf(context)]);
 }
 
 Future<void> _changePassword(BuildContext context) async {

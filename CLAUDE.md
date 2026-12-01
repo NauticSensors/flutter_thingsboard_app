@@ -72,7 +72,8 @@ Android-releases worden ondertekend met de keystore uit `android/key.properties`
 | Doorverwijzen (`/referral`) | `lib/modules/referral/`, zie `docs/referral-page.md` |
 | Eigen configuratie | `lib/constants/bluestar_constants.dart` |
 | Huisstijl | `assets/branding/`, `assets/images/bluestar*.svg`, `lib/constants/assets_path.dart` |
-| Eigen vertaalsleutels | onderaan `lib/l10n/intl_en.arb` en `lib/l10n/intl_nl_NL.arb` |
+| Eigen vertaalsleutels | onderaan `lib/l10n/intl_en.arb`, `intl_nl_NL.arb` en `intl_de_DE.arb` |
+| Talen van de app | `lib/utils/app_languages.dart` |
 
 ### Pagina's uit het mobile center
 
@@ -89,4 +90,8 @@ De routes staan in `ble_scanner_routes.dart` en `referral_routes.dart` en zijn o
 
 ### Vertalingen
 
-De vertalingen komen van upstream. Voeg eigen sleutels alleen toe aan `intl_en.arb` en `intl_nl_NL.arb`; andere talen vallen voor die sleutels terug op het Engels.
+De app wordt aangeboden in het Nederlands, Engels en Duits: de lijst staat in `lib/utils/app_languages.dart` (`appLanguages`). Een telefoon in een andere taal krijgt Engels. Upstream levert meer talen mee; die blijven in `lib/l10n/` staan, maar de app biedt ze niet aan.
+
+- Voeg een eigen sleutel altijd toe aan alle drie: `intl_en.arb`, `intl_nl_NL.arb` en `intl_de_DE.arb`. Nederlands gebruikt "u", Duits "Sie".
+- De taal van een gebruiker staat in zijn ThingsBoard-profiel (`additionalInfo.lang`) als `nl_NL`, `en_US` of `de_DE`. Lees en schrijf die waarde alleen via `appLanguageFromProfile` en `profileLanguageOf`: het profiel kan ook `en` of `nl_BE` bevatten.
+- Zonder taal in het profiel volgt de app de telefoon.

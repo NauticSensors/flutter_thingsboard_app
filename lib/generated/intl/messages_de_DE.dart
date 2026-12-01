@@ -82,13 +82,20 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m21(deviceName) =>
       "Geben Sie die PIN von ${deviceName} ein, um den Besitznachweis zu bestätigen";
 
+  static String m30(code, url) =>
+      "Erhalten Sie 5 % Rabatt bei NauticSensors mit diesem Code ${code} ${url}";
+
   static String m22(time) =>
       "Code erneut senden in ${Intl.plural(time, one: '1 Sekunde', other: '${time} Sekunden')}";
 
   static String m23(name) => "Route nicht definiert: ${name}";
 
+  static String m31(count) => "${count} Einträge";
+
   static String m24(count) =>
       "${Intl.plural(count, one: 'Benutzer suchen', other: 'Benutzer suchen')}";
+
+  static String m32(count) => "${count} gefunden";
 
   static String m25(contact) =>
       "Ein Sicherheitscode wurde an Ihr Telefon unter ${contact} gesendet.";
@@ -312,6 +319,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Gerät wurde\nerfolgreich beansprucht",
     ),
     "clear": MessageLookupByLibrary.simpleMessage("Löschen"),
+    "clearLogs": MessageLookupByLibrary.simpleMessage("Protokoll löschen"),
     "cleared": MessageLookupByLibrary.simpleMessage("Gelöscht"),
     "close": MessageLookupByLibrary.simpleMessage("Schließen"),
     "codeVerificationFailed": MessageLookupByLibrary.simpleMessage(
@@ -429,6 +437,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "entityType": MessageLookupByLibrary.simpleMessage("Entitätstyp"),
     "entityView": MessageLookupByLibrary.simpleMessage("Entitätsansicht"),
     "errorOccured": m13,
+    "errorOccurredDuringScanning": MessageLookupByLibrary.simpleMessage(
+      "Beim Scannen ist ein Fehler aufgetreten",
+    ),
     "errorSendingCode": m14,
     "europe": MessageLookupByLibrary.simpleMessage("Europa"),
     "europeRegionShort": MessageLookupByLibrary.simpleMessage("Frankfurt"),
@@ -445,6 +456,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Liste konnte nicht geladen werden",
     ),
     "failedToPerformOperation": m15,
+    "failedToSaveImage": MessageLookupByLibrary.simpleMessage(
+      "Bild konnte nicht gespeichert werden",
+    ),
     "failureDetails": MessageLookupByLibrary.simpleMessage("Fehlerdetails"),
     "fatalApplicationErrorOccurred": MessageLookupByLibrary.simpleMessage(
       "Schwerwiegender Anwendungsfehler aufgetreten:",
@@ -471,6 +485,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "hours": MessageLookupByLibrary.simpleMessage("Stunden"),
     "hybridUnitSystem": MessageLookupByLibrary.simpleMessage("Hybrid"),
     "imNotARobot": MessageLookupByLibrary.simpleMessage("Ich bin kein Roboter"),
+    "imageSavedToGallery": MessageLookupByLibrary.simpleMessage(
+      "In der „Bildergalerie“ der Plattform gespeichert",
+    ),
     "imperialUnitSystem": MessageLookupByLibrary.simpleMessage("Imperial"),
     "inactive": MessageLookupByLibrary.simpleMessage("Inaktiv"),
     "inactiveUserAlreadyExists": MessageLookupByLibrary.simpleMessage(
@@ -496,9 +513,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Die Liste ist derzeit leer.",
     ),
     "login": MessageLookupByLibrary.simpleMessage("Anmelden"),
+    "loginOrCreateAccount": MessageLookupByLibrary.simpleMessage(
+      "Anmelden oder Konto erstellen",
+    ),
     "loginToApp": MessageLookupByLibrary.simpleMessage("In App anmelden"),
     "loginToYourAccount": MessageLookupByLibrary.simpleMessage(
       "Melden Sie sich bei Ihrem Konto an",
+    ),
+    "loginWelcomeText": MessageLookupByLibrary.simpleMessage(
+      "Melden Sie sich an oder erstellen Sie ein Konto. Das geht mit Ihrer E‑Mail-Adresse oder direkt mit Ihrem Google- oder Microsoft-Konto.",
+    ),
+    "loginWelcomeTitle": MessageLookupByLibrary.simpleMessage(
+      "Willkommen bei BlueStar",
     ),
     "loginWith": MessageLookupByLibrary.simpleMessage("Anmelden mit"),
     "logoDefaultValue": MessageLookupByLibrary.simpleMessage("BlueStar-Logo"),
@@ -547,14 +573,32 @@ class MessageLookup extends MessageLookupByLibrary {
     "noAlarmsFound": MessageLookupByLibrary.simpleMessage(
       "Keine Alarme gefunden",
     ),
+    "noAssetsFound": MessageLookupByLibrary.simpleMessage(
+      "Keine Assets gefunden",
+    ),
+    "noAuditLogsFound": MessageLookupByLibrary.simpleMessage(
+      "Keine Audit-Logs gefunden",
+    ),
+    "noCustomersFound": MessageLookupByLibrary.simpleMessage(
+      "Keine Kunden gefunden",
+    ),
     "noDashboardsFound": MessageLookupByLibrary.simpleMessage(
       "Keine Dashboards gefunden",
+    ),
+    "noDevicesFound": MessageLookupByLibrary.simpleMessage(
+      "Keine Geräte gefunden",
     ),
     "noNotificationsFound": MessageLookupByLibrary.simpleMessage(
       "Keine Benachrichtigungen gefunden",
     ),
     "noResultsFound": MessageLookupByLibrary.simpleMessage(
       "Keine Ergebnisse gefunden",
+    ),
+    "noScanLogsYet": MessageLookupByLibrary.simpleMessage(
+      "Noch kein Scanprotokoll",
+    ),
+    "noTenantsFound": MessageLookupByLibrary.simpleMessage(
+      "Keine Mandanten gefunden",
     ),
     "northAmerica": MessageLookupByLibrary.simpleMessage("Nordamerika"),
     "northAmericaRegionShort": MessageLookupByLibrary.simpleMessage(
@@ -664,6 +708,36 @@ class MessageLookup extends MessageLookupByLibrary {
       "Warteschlangenstatistik",
     ),
     "ready": MessageLookupByLibrary.simpleMessage("Bereit"),
+    "referral": MessageLookupByLibrary.simpleMessage("Weiterempfehlen"),
+    "referralCode": MessageLookupByLibrary.simpleMessage("EMPFEHLUNGSCODE"),
+    "referralCopied": MessageLookupByLibrary.simpleMessage("Kopiert!"),
+    "referralCopy": MessageLookupByLibrary.simpleMessage("Kopieren"),
+    "referralCredit": MessageLookupByLibrary.simpleMessage("Guthaben"),
+    "referralHowItWorks": MessageLookupByLibrary.simpleMessage(
+      "So funktioniert es",
+    ),
+    "referralLoading": MessageLookupByLibrary.simpleMessage("Laden..."),
+    "referralReferrals": MessageLookupByLibrary.simpleMessage("Empfehlungen"),
+    "referralScanQr": MessageLookupByLibrary.simpleMessage(
+      "Oder scannen Sie diesen QR-Code",
+    ),
+    "referralShare": MessageLookupByLibrary.simpleMessage("Teilen"),
+    "referralShareSubject": MessageLookupByLibrary.simpleMessage(
+      "NauticSensors-Empfehlungscode",
+    ),
+    "referralShareText": m30,
+    "referralStep1": MessageLookupByLibrary.simpleMessage(
+      "Teilen Sie den Code mit einem anderen Bootseigner",
+    ),
+    "referralStep2": MessageLookupByLibrary.simpleMessage(
+      "Führt das zu einer neuen Bestellung von mindestens 250 €, erhält diese Person 5 % Rabatt",
+    ),
+    "referralStep3": MessageLookupByLibrary.simpleMessage(
+      "Sie erhalten 15 € Guthaben für eine künftige Bestellung",
+    ),
+    "referralStep4": MessageLookupByLibrary.simpleMessage(
+      "Sie können bis zu 150 € Guthaben aufbauen",
+    ),
     "refresh": MessageLookupByLibrary.simpleMessage("Aktualisieren"),
     "repeatPassword": MessageLookupByLibrary.simpleMessage(
       "Passwort wiederholen",
@@ -690,7 +764,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "ruleChain": MessageLookupByLibrary.simpleMessage("Regelkette"),
     "ruleNode": MessageLookupByLibrary.simpleMessage("Regelknoten"),
     "scanACode": MessageLookupByLibrary.simpleMessage("Code scannen"),
+    "scanLogs": MessageLookupByLibrary.simpleMessage("Scanprotokoll"),
+    "scanLogsEntries": m31,
     "scanQrCode": MessageLookupByLibrary.simpleMessage("QR-Code scannen"),
+    "scanningForSensors": MessageLookupByLibrary.simpleMessage(
+      "Suche nach Sensoren...",
+    ),
     "search": MessageLookupByLibrary.simpleMessage("Suchen"),
     "searchResults": MessageLookupByLibrary.simpleMessage("Suchergebnisse"),
     "searchUsers": m24,
@@ -712,6 +791,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "sendingWifiCredentials": MessageLookupByLibrary.simpleMessage(
       "WLAN-Zugangsdaten werden gesendet",
     ),
+    "sensorScanner": MessageLookupByLibrary.simpleMessage("Sensorscanner"),
+    "sensorScannerDescription": MessageLookupByLibrary.simpleMessage(
+      "Erfassen Sie Sensordaten direkt von Sensoren in der Nähe und laden Sie sie auf die Plattform hoch. Ideal, wenn keine Bridge vorhanden ist oder sie keine Netzwerkverbindung hat.",
+    ),
+    "sensorScannerReady": MessageLookupByLibrary.simpleMessage(
+      "Sensorscanner bereit",
+    ),
+    "sensorsFound": m32,
     "setUpAVerificationMethod": MessageLookupByLibrary.simpleMessage(
       "Verifizierungsmethode einrichten",
     ),
@@ -733,6 +820,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "somethingWentWrongRollback": MessageLookupByLibrary.simpleMessage(
       "Etwas ist schiefgelaufen ... Zurücksetzen",
     ),
+    "startScanningToSeeLogs": MessageLookupByLibrary.simpleMessage(
+      "Starten Sie einen Scan, um hier das Protokoll zu sehen",
+    ),
     "startTime": MessageLookupByLibrary.simpleMessage("Startzeit"),
     "stateOrProvince": MessageLookupByLibrary.simpleMessage(
       "Bundesland / Provinz",
@@ -747,6 +837,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Mieteradministrator",
     ),
     "tenantProfile": MessageLookupByLibrary.simpleMessage("Mieterprofil"),
+    "tenants": MessageLookupByLibrary.simpleMessage("Mandanten"),
     "termsOfUse": MessageLookupByLibrary.simpleMessage("Nutzungsbedingungen"),
     "thisActionCannotBeUndone": MessageLookupByLibrary.simpleMessage(
       "Diese Aktion kann nicht rückgängig gemacht werden",
@@ -805,6 +896,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "Aktualisierung erforderlich",
     ),
     "updateTo": m27,
+    "uploadCompletedSuccessfully": MessageLookupByLibrary.simpleMessage(
+      "Upload erfolgreich abgeschlossen",
+    ),
+    "uploadFailed": MessageLookupByLibrary.simpleMessage(
+      "Upload fehlgeschlagen",
+    ),
+    "uploadingScanResults": MessageLookupByLibrary.simpleMessage(
+      "Scanergebnisse werden hochgeladen...",
+    ),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
     "user": MessageLookupByLibrary.simpleMessage("Benutzer"),
     "username": MessageLookupByLibrary.simpleMessage("Benutzername"),
