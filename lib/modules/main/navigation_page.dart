@@ -60,8 +60,8 @@ class NavigationPage extends HookConsumerWidget {
           final confirm = await getIt<IOverlayService>().showConfirmDialog(
             content:
                 (_) => DialogContent(
-                  title: 'Are you sure you want te exit?',
-                  message: 'Confirm to close the app',
+                  title: S.of(context).closeAppTitle,
+                  message: S.of(context).closeAppMessage,
                   cancel: S.of(context).cancel,
                 ),
           );

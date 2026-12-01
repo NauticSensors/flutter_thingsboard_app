@@ -320,6 +320,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "clearLogs": MessageLookupByLibrary.simpleMessage("Logs wissen"),
     "cleared": MessageLookupByLibrary.simpleMessage("Gewist"),
     "close": MessageLookupByLibrary.simpleMessage("Sluiten"),
+    "closeAppMessage": MessageLookupByLibrary.simpleMessage(
+      "Bevestig om de app af te sluiten.",
+    ),
+    "closeAppTitle": MessageLookupByLibrary.simpleMessage("App afsluiten?"),
     "codeVerificationFailed": MessageLookupByLibrary.simpleMessage(
       "Codeverificatie mislukt!",
     ),
@@ -400,6 +404,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "duration": MessageLookupByLibrary.simpleMessage("Duur"),
     "edge": MessageLookupByLibrary.simpleMessage("Edge"),
     "edit": MessageLookupByLibrary.simpleMessage("Bewerken"),
+    "editProfile": MessageLookupByLibrary.simpleMessage("Profiel bewerken"),
     "edited": MessageLookupByLibrary.simpleMessage("Bewerkt"),
     "email": MessageLookupByLibrary.simpleMessage("E-mail"),
     "emailAuthDescription": m12,
@@ -535,6 +540,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "markAsRead": MessageLookupByLibrary.simpleMessage("Markeer als gelezen"),
     "markSelectedNotificationsAsRead": m16,
+    "menuScan": MessageLookupByLibrary.simpleMessage("Scan"),
     "metricUnitSystem": MessageLookupByLibrary.simpleMessage("Metrisch"),
     "mfaProviderBackupCode": MessageLookupByLibrary.simpleMessage(
       "Back-upcode",
@@ -761,6 +767,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "scanLogs": MessageLookupByLibrary.simpleMessage("Scanlogs"),
     "scanLogsEntries": m31,
     "scanQrCode": MessageLookupByLibrary.simpleMessage("QR-code scannen"),
+    "scannerStart": MessageLookupByLibrary.simpleMessage("Start"),
+    "scannerStop": MessageLookupByLibrary.simpleMessage("Stop"),
     "scanningForSensors": MessageLookupByLibrary.simpleMessage(
       "Scannen naar sensoren...",
     ),

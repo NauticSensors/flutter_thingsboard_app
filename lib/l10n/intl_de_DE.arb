@@ -530,5 +530,11 @@
   "referralLoading": "Laden...",
   "loginWelcomeTitle": "Willkommen bei BlueStar",
   "loginWelcomeText": "Melden Sie sich an oder erstellen Sie ein Konto. Das geht mit Ihrer E\u2011Mail-Adresse oder direkt mit Ihrem Google- oder Microsoft-Konto.",
-  "loginOrCreateAccount": "Anmelden oder Konto erstellen"
+  "loginOrCreateAccount": "Anmelden oder Konto erstellen",
+  "menuScan": "Scan",
+  "scannerStart": "Start",
+  "scannerStop": "Stopp",
+  "closeAppTitle": "App schließen?",
+  "closeAppMessage": "Bestätigen Sie, um die App zu schließen.",
+  "editProfile": "Profil bearbeiten"
 }

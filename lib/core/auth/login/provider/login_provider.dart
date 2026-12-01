@@ -8,6 +8,7 @@ import 'package:thingsboard_app/core/auth/oauth2/i_oauth2_client.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/utils/app_languages.dart';
+import 'package:thingsboard_app/utils/providers/app_language/app_language_provider.dart';
 import 'package:thingsboard_app/utils/services/communication/events/user_loaded_event.dart';
 import 'package:thingsboard_app/utils/services/communication/i_communication_service.dart';
 import 'package:thingsboard_app/utils/services/device_info/i_device_info_service.dart';
@@ -49,6 +50,9 @@ class Login extends _$Login {
     log('handle user loaded: ${_tbClient.getAuthUser()?.userId}');
 
     if (!_tbClient.isAuthenticated()) {
+      // BlueStar: nobody is logged in (any more), so follow the phone again
+      // instead of keeping the language of the last user.
+      await _showAppIn(null);
       state = const LoginState(isUserLoaded: false);
       return;
     }
@@ -86,19 +90,26 @@ class Login extends _$Login {
       ),
     );
 
-    final userInfo = await _tbClient.getUserService().getUser();
-    final profileLanguage = appLanguageFromProfile(
+    var userInfo = await _tbClient.getUserService().getUser();
+    var profileLanguage = appLanguageFromProfile(
       userInfo.additionalInfo?['lang']?.toString(),
     );
 
-    // BlueStar: without a language in the profile, follow the phone as the
-    // login screen does. Upstream switches to English here.
-    await S.load(
-      profileLanguage ??
-          appLanguageForDevice(
-            WidgetsBinding.instance.platformDispatcher.locales,
-          ),
-    );
+    // BlueStar: a profile without a language gets the language the app is
+    // shown in on this phone. The server needs it to send alarm messages in
+    // the user's language, and the web UI and the dashboards then follow the
+    // app. Upstream switches to English here.
+    if (profileLanguage == null) {
+      final deviceLanguage = appLanguageForDevice(
+        WidgetsBinding.instance.platformDispatcher.locales,
+      );
+      final saved = await _rememberLanguage(userInfo, deviceLanguage);
+      if (saved != null) {
+        userInfo = saved;
+        profileLanguage = deviceLanguage;
+      }
+    }
+    await _showAppIn(profileLanguage);
 
     state = state.copyWith(
       isUserLoaded: true,
@@ -106,6 +117,33 @@ class Login extends _$Login {
       userScope: userInfo.authority,
       mobileLoginInfo: mobileInfo,
     );
+  }
+
+  /// Shows the app in [language], or in the phone's language when it is null.
+  Future<void> _showAppIn(Locale? language) async {
+    ref.read(appLanguageProvider.notifier).state = language;
+    await S.load(
+      language ??
+          appLanguageForDevice(
+            WidgetsBinding.instance.platformDispatcher.locales,
+          ),
+    );
+  }
+
+  /// Stores [language] in the user's ThingsBoard profile and returns the
+  /// saved user, or null when that failed. A failure must never keep the user
+  /// out of the app: the next start simply tries again.
+  Future<User?> _rememberLanguage(User user, Locale language) async {
+    try {
+      user.additionalInfo ??= {};
+      user.additionalInfo!['lang'] = profileLanguageOf(language);
+      return await _tbClient.getUserService().saveUser(user);
+    } catch (e) {
+      // Keep the user in memory as the server has it: without a language.
+      user.additionalInfo?.remove('lang');
+      log('Could not store the language in the profile: $e');
+      return null;
+    }
   }
 
   Future<void> _onFullyLoggedIn() async {

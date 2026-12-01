@@ -6,6 +6,7 @@ import 'package:thingsboard_app/modules/notification/usecase/handle_notification
 import 'package:thingsboard_app/modules/notification/usecase/handle_notification_tap_usecase.dart';
 import 'package:thingsboard_app/modules/notification/widgets/notification_icon.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
+import 'package:thingsboard_app/utils/time_ago_languages.dart';
 import 'package:thingsboard_app/utils/translation_utils.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
@@ -110,7 +111,7 @@ class NotificationWidget extends StatelessWidget {
                     Text(
                       timeago.format(
                         DateTime.now().subtract(diff),
-                        locale: 'en_short',
+                        locale: timeAgoLocaleOf(context, short: true),
                       ),
                       textAlign: TextAlign.center,
                     ),
