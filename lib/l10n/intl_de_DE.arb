@@ -535,5 +535,6 @@
   "scannerStart": "Start",
   "scannerStop": "Stopp",
   "closeAppTitle": "App schließen?",
-  "closeAppMessage": "Bestätigen Sie, um die App zu schließen."
+  "closeAppMessage": "Bestätigen Sie, um die App zu schließen.",
+  "editProfile": "Profil bearbeiten"
 }

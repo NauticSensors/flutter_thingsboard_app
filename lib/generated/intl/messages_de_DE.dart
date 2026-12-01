@@ -404,6 +404,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "duration": MessageLookupByLibrary.simpleMessage("Dauer"),
     "edge": MessageLookupByLibrary.simpleMessage("Edge"),
     "edit": MessageLookupByLibrary.simpleMessage("Bearbeiten"),
+    "editProfile": MessageLookupByLibrary.simpleMessage("Profil bearbeiten"),
     "edited": MessageLookupByLibrary.simpleMessage("Bearbeitet"),
     "email": MessageLookupByLibrary.simpleMessage("E-Mail"),
     "emailAuthDescription": m12,

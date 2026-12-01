@@ -535,5 +535,6 @@
   "scannerStart": "Start",
   "scannerStop": "Stop",
   "closeAppTitle": "App afsluiten?",
-  "closeAppMessage": "Bevestig om de app af te sluiten."
+  "closeAppMessage": "Bevestig om de app af te sluiten.",
+  "editProfile": "Profiel bewerken"
 }
