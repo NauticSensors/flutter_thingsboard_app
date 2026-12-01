@@ -21,6 +21,7 @@ import 'package:thingsboard_app/modules/profile/widget/tb_country_picker.dart';
 import 'package:thingsboard_app/modules/profile/widget/tb_drop_down_text_field.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
 import 'package:thingsboard_app/utils/app_languages.dart';
+import 'package:thingsboard_app/utils/providers/app_language/app_language_provider.dart';
 import 'package:thingsboard_app/utils/services/overlay_service/i_overlay_service.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/utils/ui/visibility_widget.dart';
@@ -267,6 +268,9 @@ class ProfileEditPage extends HookConsumerWidget {
                                       formControlName: 'additionalInfo.lang',
                                       label: S.of(context).language,
                                       onSelected: (val) async {
+                                        ref
+                                            .read(appLanguageProvider.notifier)
+                                            .state = val;
                                         await S.load(val!);
                                         if (context.mounted) {
                                           selectedLocale.value = val;
@@ -575,6 +579,10 @@ Future<void> _setLanguageAndNavigate(
   Locale locale,
   VoidCallback navigate,
 ) async {
+  ProviderScope.containerOf(
+    context,
+    listen: false,
+  ).read(appLanguageProvider.notifier).state = locale;
   await S.load(locale);
   if (context.mounted) navigate();
 }

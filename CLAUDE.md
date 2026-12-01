@@ -94,4 +94,6 @@ De app wordt aangeboden in het Nederlands, Engels en Duits: de lijst staat in `l
 
 - Voeg een eigen sleutel altijd toe aan alle drie: `intl_en.arb`, `intl_nl_NL.arb` en `intl_de_DE.arb`. Nederlands gebruikt "u", Duits "Sie".
 - De taal van een gebruiker staat in zijn ThingsBoard-profiel (`additionalInfo.lang`) als `nl_NL`, `en_US` of `de_DE`. Lees en schrijf die waarde alleen via `appLanguageFromProfile` en `profileLanguageOf`: het profiel kan ook `en` of `nl_BE` bevatten.
-- Zonder taal in het profiel volgt de app de telefoon.
+- Heeft het profiel nog geen taal, dan bewaart de app bij het inloggen de taal waarin hij op die telefoon wordt getoond (`loadUser` in `login_provider.dart`). De server heeft die nodig om meldingen in de taal van de gebruiker te sturen.
+- De gekozen taal staat in `appLanguageProvider` en gaat via `MaterialApp.locale` naar de hele app, ook naar de teksten van Flutter zelf. `null` betekent: volg de telefoon. Dat is de stand voor het inloggen en na het uitloggen. Roep `S.load` niet los aan zonder ook die provider te zetten.
+- Het menu komt van de server met één label per pagina. De eigen pagina's krijgen hun naam daarom in de app, op pad (`NavigationHelper.getLocalizedTitle`): voeg een nieuwe eigen pagina daar toe.

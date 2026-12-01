@@ -9,6 +9,7 @@ import 'package:thingsboard_app/config/themes/dark_theme.dart';
 import 'package:thingsboard_app/config/themes/tb_ce_theme.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/utils/app_languages.dart';
+import 'package:thingsboard_app/utils/providers/app_language/app_language_provider.dart';
 import 'package:toastification/toastification.dart';
 
 class ThingsboardApp extends HookConsumerWidget {
@@ -33,6 +34,7 @@ class ThingsboardApp extends HookConsumerWidget {
             GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: appLanguages,
+          locale: ref.watch(appLanguageProvider),
           onGenerateTitle: (BuildContext context) => S.of(context).appTitle,
           themeMode: ThemeMode.light,
           theme: tbCeTheme,
