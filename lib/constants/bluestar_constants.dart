@@ -11,4 +11,10 @@ abstract final class BlueStarConstants {
   /// Empty when not configured: the upload then identifies itself with the
   /// access token of the signed-in user only.
   static const bleUploadApiKey = String.fromEnvironment('bleUploadApiKey');
+
+  /// Shows the "Security" block on the profile page (two-factor
+  /// authentication and change password). Off: users sign in through OAuth,
+  /// and ThingsBoard applies neither its two-factor authentication nor its
+  /// own password to an OAuth sign-in. Both belong to the identity provider.
+  static const showProfileSecurity = false;
 }
