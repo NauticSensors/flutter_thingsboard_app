@@ -535,5 +535,13 @@
   "scannerStop": "Stop",
   "closeAppTitle": "Close the app?",
   "closeAppMessage": "Confirm to close the app.",
-  "editProfile": "Edit profile"
+  "editProfile": "Edit profile",
+  "loginUnknownAccount": "There is no BlueStar account for {email} yet. Tap the button again to sign in with another account, or email support@nauticsensors.com.",
+  "@loginUnknownAccount": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  }
 }

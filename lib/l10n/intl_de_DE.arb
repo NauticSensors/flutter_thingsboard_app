@@ -536,5 +536,6 @@
   "scannerStop": "Stopp",
   "closeAppTitle": "App schließen?",
   "closeAppMessage": "Bestätigen Sie, um die App zu schließen.",
-  "editProfile": "Profil bearbeiten"
+  "editProfile": "Profil bearbeiten",
+  "loginUnknownAccount": "Für {email} gibt es noch kein BlueStar-Konto. Tippen Sie erneut auf die Schaltfläche, um sich mit einem anderen Konto anzumelden, oder schreiben Sie an support@nauticsensors.com."
 }

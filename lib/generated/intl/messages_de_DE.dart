@@ -65,6 +65,9 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m15(count) =>
       "${Intl.plural(count, one: '1 Vorgang fehlgeschlagen', other: '${count} Vorgänge fehlgeschlagen')}";
 
+  static String m30(email) =>
+      "Für ${email} gibt es noch kein BlueStar-Konto. Tippen Sie erneut auf die Schaltfläche, um sich mit einem anderen Konto anzumelden, oder schreiben Sie an support@nauticsensors.com.";
+
   static String m16(count) =>
       "${Intl.plural(count, one: '1 Benachrichtigung als gelesen markieren?', other: '${count} Benachrichtigungen als gelesen markieren?')}";
 
@@ -82,7 +85,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m21(deviceName) =>
       "Geben Sie die PIN von ${deviceName} ein, um den Besitznachweis zu bestätigen";
 
-  static String m30(code, url) =>
+  static String m31(code, url) =>
       "Erhalten Sie 5 % Rabatt bei NauticSensors mit diesem Code ${code} ${url}";
 
   static String m22(time) =>
@@ -90,12 +93,12 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m23(name) => "Route nicht definiert: ${name}";
 
-  static String m31(count) => "${count} Einträge";
+  static String m32(count) => "${count} Einträge";
 
   static String m24(count) =>
       "${Intl.plural(count, one: 'Benutzer suchen', other: 'Benutzer suchen')}";
 
-  static String m32(count) => "${count} gefunden";
+  static String m33(count) => "${count} gefunden";
 
   static String m25(contact) =>
       "Ein Sicherheitscode wurde an Ihr Telefon unter ${contact} gesendet.";
@@ -525,6 +528,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "loginToYourAccount": MessageLookupByLibrary.simpleMessage(
       "Melden Sie sich bei Ihrem Konto an",
     ),
+    "loginUnknownAccount": m30,
     "loginWelcomeText": MessageLookupByLibrary.simpleMessage(
       "Melden Sie sich an oder erstellen Sie ein Konto. Das geht mit Ihrer E‑Mail-Adresse oder direkt mit Ihrem Google- oder Microsoft-Konto.",
     ),
@@ -731,7 +735,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "referralShareSubject": MessageLookupByLibrary.simpleMessage(
       "NauticSensors-Empfehlungscode",
     ),
-    "referralShareText": m30,
+    "referralShareText": m31,
     "referralStep1": MessageLookupByLibrary.simpleMessage(
       "Teilen Sie den Code mit einem anderen Bootseigner",
     ),
@@ -771,7 +775,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ruleNode": MessageLookupByLibrary.simpleMessage("Regelknoten"),
     "scanACode": MessageLookupByLibrary.simpleMessage("Code scannen"),
     "scanLogs": MessageLookupByLibrary.simpleMessage("Scanprotokoll"),
-    "scanLogsEntries": m31,
+    "scanLogsEntries": m32,
     "scanQrCode": MessageLookupByLibrary.simpleMessage("QR-Code scannen"),
     "scannerStart": MessageLookupByLibrary.simpleMessage("Start"),
     "scannerStop": MessageLookupByLibrary.simpleMessage("Stopp"),
@@ -806,7 +810,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "sensorScannerReady": MessageLookupByLibrary.simpleMessage(
       "Sensorscanner bereit",
     ),
-    "sensorsFound": m32,
+    "sensorsFound": m33,
     "setUpAVerificationMethod": MessageLookupByLibrary.simpleMessage(
       "Verifizierungsmethode einrichten",
     ),

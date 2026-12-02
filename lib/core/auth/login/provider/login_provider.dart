@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:thingsboard_app/core/auth/login/models/login_state.dart';
+import 'package:thingsboard_app/core/auth/login/oauth_error_message.dart';
 import 'package:thingsboard_app/core/auth/oauth2/i_oauth2_client.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
@@ -168,7 +169,11 @@ class Login extends _$Login {
         );
         return true;
       } else {
-        _overlayService.showErrorNotification((_) => result.error!);
+        final error = result.error!;
+        _overlayService.showErrorNotification(
+          (context) => oauthErrorMessage(context, error),
+          duration: oauthErrorDuration(error),
+        );
       }
     } catch (e) {
       _overlayService.showErrorNotification((_) => e.toString());

@@ -65,6 +65,9 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m15(count) =>
       "${Intl.plural(count, one: '1 bewerking mislukt', other: '${count} bewerkingen mislukt')}";
 
+  static String m30(email) =>
+      "Er is nog geen BlueStar-account voor ${email}. Tik opnieuw op de knop om met een ander account in te loggen, of mail naar support@nauticsensors.com.";
+
   static String m16(count) =>
       "${Intl.plural(count, one: '1 melding als gelezen markeren?', other: '${count} meldingen als gelezen markeren?')}";
 
@@ -82,7 +85,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m21(deviceName) =>
       "Voer de pincode van ${deviceName} in om eigendomsbewijs te bevestigen";
 
-  static String m30(code, url) =>
+  static String m31(code, url) =>
       "Ontvang 5% korting bij NauticSensors met deze code ${code} ${url}";
 
   static String m22(time) =>
@@ -90,12 +93,12 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m23(name) => "Route niet gedefinieerd: ${name}";
 
-  static String m31(count) => "${count} regels";
+  static String m32(count) => "${count} regels";
 
   static String m24(count) =>
       "${Intl.plural(count, one: 'Gebruiker zoeken', other: 'Gebruikers zoeken')}";
 
-  static String m32(count) => "${count} gevonden";
+  static String m33(count) => "${count} gevonden";
 
   static String m25(contact) =>
       "Er is een beveiligingscode verzonden naar uw telefoon op ${contact}.";
@@ -525,6 +528,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "loginToYourAccount": MessageLookupByLibrary.simpleMessage(
       "Log in op uw account",
     ),
+    "loginUnknownAccount": m30,
     "loginWelcomeText": MessageLookupByLibrary.simpleMessage(
       "Log in of maak een account aan. Dat kan met uw e‑mailadres, of direct met uw Google- of Microsoft-account.",
     ),
@@ -723,7 +727,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "referralShareSubject": MessageLookupByLibrary.simpleMessage(
       "NauticSensors doorverwijscode",
     ),
-    "referralShareText": m30,
+    "referralShareText": m31,
     "referralStep1": MessageLookupByLibrary.simpleMessage(
       "Deel de code met een andere booteigenaar",
     ),
@@ -765,7 +769,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ruleNode": MessageLookupByLibrary.simpleMessage("Regelknooppunt"),
     "scanACode": MessageLookupByLibrary.simpleMessage("Scan een code"),
     "scanLogs": MessageLookupByLibrary.simpleMessage("Scanlogs"),
-    "scanLogsEntries": m31,
+    "scanLogsEntries": m32,
     "scanQrCode": MessageLookupByLibrary.simpleMessage("QR-code scannen"),
     "scannerStart": MessageLookupByLibrary.simpleMessage("Start"),
     "scannerStop": MessageLookupByLibrary.simpleMessage("Stop"),
@@ -800,7 +804,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "sensorScannerReady": MessageLookupByLibrary.simpleMessage(
       "Sensorscanner gereed",
     ),
-    "sensorsFound": m32,
+    "sensorsFound": m33,
     "setUpAVerificationMethod": MessageLookupByLibrary.simpleMessage(
       "Verificatiemethode instellen",
     ),

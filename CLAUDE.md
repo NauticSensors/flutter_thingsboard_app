@@ -67,6 +67,7 @@ Android-releases worden ondertekend met de keystore uit `android/key.properties`
 | Onderdeel | Waar |
 |---|---|
 | Alleen-OAuth-login met één knop "Inloggen of account aanmaken" (OAuth-client "NauticSensors ID") | `lib/core/auth/login/widgets/login_widget.dart`, `o_auth_buttons.dart` |
+| Uitleg bij "User not found: …" na de OAuth-login (account bij de identity provider, geen gebruiker in ThingsBoard) in plaats van de kale fout | `lib/core/auth/login/oauth_error_message.dart`, `oauthLogin` in `login_provider.dart`, sleutel `loginUnknownAccount` |
 | Cache van OAuth-clients | `lib/core/auth/login/provider/oauth_clients_cache.dart`, `oauth_provider.dart` |
 | Profielpagina zonder het blok Beveiliging: tweestapsverificatie en wachtwoord van ThingsBoard gelden niet bij een OAuth-login | `lib/modules/profile/widget/profile_preview_widget.dart`, `BlueStarConstants.showProfileSecurity` |
 | Sensorscanner (`/ble-scanner`) | `lib/modules/ble/`, `lib/utils/services/ble_scanning/` |
