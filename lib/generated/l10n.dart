@@ -3673,6 +3673,16 @@ class S {
       args: [],
     );
   }
+
+  /// `There is no BlueStar account for {email} yet. Tap the button again to sign in with another account, or email support@nauticsensors.com.`
+  String loginUnknownAccount(String email) {
+    return Intl.message(
+      'There is no BlueStar account for $email yet. Tap the button again to sign in with another account, or email support@nauticsensors.com.',
+      name: 'loginUnknownAccount',
+      desc: '',
+      args: [email],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -64,6 +64,9 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m15(count) =>
       "${Intl.plural(count, one: '1 operation failed', other: '${count} operations failed')}";
 
+  static String m30(email) =>
+      "There is no BlueStar account for ${email} yet. Tap the button again to sign in with another account, or email support@nauticsensors.com.";
+
   static String m16(count) =>
       "${Intl.plural(count, one: 'Mark 1 notification as read?', other: 'Mark ${count} notifications as read?')}";
 
@@ -81,7 +84,7 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m21(deviceName) =>
       "Enter PIN of ${deviceName} to confirm proof of possession";
 
-  static String m30(code, url) =>
+  static String m31(code, url) =>
       "Get 5% discount at NauticSensors with this code ${code} ${url}";
 
   static String m22(time) =>
@@ -89,12 +92,12 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m23(name) => "Route not defined: ${name}";
 
-  static String m31(count) => "${count} entries";
+  static String m32(count) => "${count} entries";
 
   static String m24(count) =>
       "${Intl.plural(count, one: 'Search user', other: 'Search users')}";
 
-  static String m32(count) => "${count} found";
+  static String m33(count) => "${count} found";
 
   static String m25(contact) =>
       "A security code has been sent to your phone at ${contact}.";
@@ -508,6 +511,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "loginToYourAccount": MessageLookupByLibrary.simpleMessage(
       "Login to your account",
     ),
+    "loginUnknownAccount": m30,
     "loginWelcomeText": MessageLookupByLibrary.simpleMessage(
       "Sign in or create an account. Use your email address, or continue with your Google or Microsoft account.",
     ),
@@ -690,7 +694,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "referralShareSubject": MessageLookupByLibrary.simpleMessage(
       "NauticSensors referral code",
     ),
-    "referralShareText": m30,
+    "referralShareText": m31,
     "referralStep1": MessageLookupByLibrary.simpleMessage(
       "Share the code with another boat owner",
     ),
@@ -730,7 +734,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ruleNode": MessageLookupByLibrary.simpleMessage("Rule node"),
     "scanACode": MessageLookupByLibrary.simpleMessage("Scan a code"),
     "scanLogs": MessageLookupByLibrary.simpleMessage("Scan Logs"),
-    "scanLogsEntries": m31,
+    "scanLogsEntries": m32,
     "scanQrCode": MessageLookupByLibrary.simpleMessage("Scan QR code"),
     "scannerStart": MessageLookupByLibrary.simpleMessage("Start"),
     "scannerStop": MessageLookupByLibrary.simpleMessage("Stop"),
@@ -763,7 +767,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "sensorScannerReady": MessageLookupByLibrary.simpleMessage(
       "Sensor Scanner Ready",
     ),
-    "sensorsFound": m32,
+    "sensorsFound": m33,
     "setUpAVerificationMethod": MessageLookupByLibrary.simpleMessage(
       "Set up a verification method",
     ),
