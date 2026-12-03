@@ -42,7 +42,16 @@ class Login extends _$Login {
   Future<void> logout() async {
     if (getIt<IFirebaseService>().apps.isNotEmpty &&
         state.isFullyAuthenticated()) {
-      await getIt<NotificationService>().logout();
+      // BlueStar: signing off push notifications must never keep the user
+      // logged in. Without an APNs token, deleteToken throws, and a call that
+      // never answers would hang the button.
+      try {
+        await getIt<NotificationService>().logout().timeout(
+          const Duration(seconds: 5),
+        );
+      } catch (e) {
+        log('Could not sign off push notifications: $e');
+      }
     }
     await _tbClient.logout(requestConfig: RequestConfig(ignoreErrors: true));
   }
