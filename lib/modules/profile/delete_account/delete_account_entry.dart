@@ -18,24 +18,20 @@ class DeleteAccountEntry extends StatelessWidget {
     if (user.authority != Authority.CUSTOMER_USER) {
       return const SizedBox.shrink();
     }
+    // no divider of its own: the profile list above already ends with one
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        children: [
-          const Divider(),
-          TextButton.icon(
-            style: TextButton.styleFrom(
-              foregroundColor: AppColors.textError,
-              padding: const EdgeInsets.all(16),
+      child: TextButton.icon(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.textError,
+          padding: const EdgeInsets.all(16),
+        ),
+        onPressed:
+            () => context.push(
+              '${ProfileRoutes.profile}${ProfileRoutes.deleteAccount}',
             ),
-            onPressed:
-                () => context.push(
-                  '${ProfileRoutes.profile}${ProfileRoutes.deleteAccount}',
-                ),
-            icon: const Icon(Icons.delete_forever),
-            label: Text(S.of(context).deleteMyAccount),
-          ),
-        ],
+        icon: const Icon(Icons.delete_forever),
+        label: Text(S.of(context).deleteMyAccount),
       ),
     );
   }

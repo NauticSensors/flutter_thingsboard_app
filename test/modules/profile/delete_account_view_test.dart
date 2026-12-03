@@ -226,17 +226,21 @@ void main() {
 
     await tapDelete(tester, 'Account definitief verwijderen');
 
+    const failure =
+        'Het verwijderen is niet gelukt. Probeer het later opnieuw of mail '
+        'naar support@nauticsensors.com.';
     expect(signOuts, 0);
     expect(overlay.successes, isEmpty);
-    expect(
-      find.text(
-        'Het verwijderen is niet gelukt. Probeer het later opnieuw of mail '
-        'naar support@nauticsensors.com.',
-      ),
-      findsOneWidget,
-    );
+    expect(find.text(failure), findsOneWidget);
     // the button is back, to try again
     expect(find.text('Account definitief verwijderen'), findsOneWidget);
+    // and the message is above it, where the user still sees it
+    expect(
+      tester.getTopLeft(find.text(failure)).dy,
+      lessThan(
+        tester.getTopLeft(find.text('Account definitief verwijderen')).dy,
+      ),
+    );
   });
 
   group('the entry on the profile page', () {

@@ -118,6 +118,13 @@ class DeleteAccountView extends HookConsumerWidget {
               ]),
               Text(s.deleteMyAccountSharedBoat, style: body),
               Text(s.deleteMyAccountSignInAgain, style: body),
+              // above the button: the button sits at the bottom of the screen,
+              // so a text below it would be out of sight
+              if (failed.value)
+                Text(
+                  s.deleteMyAccountFailed,
+                  style: body?.copyWith(color: AppColors.textError),
+                ),
               if (deleting.value)
                 Row(
                   spacing: 16,
@@ -142,11 +149,6 @@ class DeleteAccountView extends HookConsumerWidget {
                     icon: const Icon(Icons.delete_forever),
                     label: Text(s.deleteMyAccountButton),
                   ),
-                ),
-              if (failed.value)
-                Text(
-                  s.deleteMyAccountFailed,
-                  style: body?.copyWith(color: AppColors.textError),
                 ),
             ],
           ),
