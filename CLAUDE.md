@@ -101,6 +101,8 @@ De routes staan in `ble_scanner_routes.dart` en `referral_routes.dart` en zijn o
 
 `BleScanningService` scant naar BLE-sensoren en uploadt hun advertenties naar de NauticSensors-backend. De dienst kent de ThingsBoard-client niet: wie er is ingelogd komt binnen via de interface `BleUploadSession`, met `TbClientBleUploadSession` als implementatie. De upload stuurt de api-key uit de configuratie en het toegangstoken van de ingelogde gebruiker mee.
 
+BlueStar gebruikt de locatie van de telefoon niet. Vanaf Android 12 scant de scanner met `BLUETOOTH_SCAN` en `neverForLocation`; alleen Android 11 en ouder vragen voor een Bluetooth-scan om locatie (flutter_blue_plus doet die vraag zelf). Het manifest vraagt locatie daarom alleen tot en met Android 11 (`maxSdkVersion 30`, ook over de plugins voor ESP-provisioning en wifi heen). Google Play vraagt een verklaring voor locatierechten in het manifest.
+
 ### Vertalingen
 
 De app wordt aangeboden in het Nederlands, Engels en Duits: de lijst staat in `lib/utils/app_languages.dart` (`appLanguages`). Een telefoon in een andere taal krijgt Engels. Upstream levert meer talen mee; die blijven in `lib/l10n/` staan, maar de app biedt ze niet aan.
