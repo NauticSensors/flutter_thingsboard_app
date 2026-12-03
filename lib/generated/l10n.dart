@@ -3683,6 +3683,196 @@ class S {
       args: [email],
     );
   }
+
+  /// `Delete account`
+  String get deleteMyAccount {
+    return Intl.message(
+      'Delete account',
+      name: 'deleteMyAccount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This deletes your BlueStar account and the data that belongs to it. This cannot be undone.`
+  String get deleteMyAccountIntro {
+    return Intl.message(
+      'This deletes your BlueStar account and the data that belongs to it. This cannot be undone.',
+      name: 'deleteMyAccountIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `What is deleted`
+  String get deleteMyAccountDeletedTitle {
+    return Intl.message(
+      'What is deleted',
+      name: 'deleteMyAccountDeletedTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `your NauticSensors ID: your name, email address, phone number and password;`
+  String get deleteMyAccountDeletedId {
+    return Intl.message(
+      'your NauticSensors ID: your name, email address, phone number and password;',
+      name: 'deleteMyAccountDeletedId',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `your boats with their names and settings;`
+  String get deleteMyAccountDeletedBoats {
+    return Intl.message(
+      'your boats with their names and settings;',
+      name: 'deleteMyAccountDeletedBoats',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `all readings, including your boat's positions;`
+  String get deleteMyAccountDeletedReadings {
+    return Intl.message(
+      'all readings, including your boat\'s positions;',
+      name: 'deleteMyAccountDeletedReadings',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `the names and alarm settings of your sensors.`
+  String get deleteMyAccountDeletedSensors {
+    return Intl.message(
+      'the names and alarm settings of your sensors.',
+      name: 'deleteMyAccountDeletedSensors',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `What stays`
+  String get deleteMyAccountKeptTitle {
+    return Intl.message(
+      'What stays',
+      name: 'deleteMyAccountKeptTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your bridges and sensors are still yours. Scan the QR code on the label to link them to a new account, or the boat's new owner can do so.`
+  String get deleteMyAccountKeptDevices {
+    return Intl.message(
+      'Your bridges and sensors are still yours. Scan the QR code on the label to link them to a new account, or the boat\'s new owner can do so.',
+      name: 'deleteMyAccountKeptDevices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A bridge that stays switched on keeps sending readings. They belong to no account and are wiped as soon as the bridge is linked again.`
+  String get deleteMyAccountKeptReadings {
+    return Intl.message(
+      'A bridge that stays switched on keeps sending readings. They belong to no account and are wiped as soon as the bridge is linked again.',
+      name: 'deleteMyAccountKeptReadings',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We keep your invoices for 7 years, as the law requires.`
+  String get deleteMyAccountKeptInvoices {
+    return Intl.message(
+      'We keep your invoices for 7 years, as the law requires.',
+      name: 'deleteMyAccountKeptInvoices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Does someone else use this boat with their own account? Then the boat, the devices and the readings stay for that person. Only your own account is deleted.`
+  String get deleteMyAccountSharedBoat {
+    return Intl.message(
+      'Does someone else use this boat with their own account? Then the boat, the devices and the readings stay for that person. Only your own account is deleted.',
+      name: 'deleteMyAccountSharedBoat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `If you sign in again later, also with Google or Microsoft, you start with a new, empty account.`
+  String get deleteMyAccountSignInAgain {
+    return Intl.message(
+      'If you sign in again later, also with Google or Microsoft, you start with a new, empty account.',
+      name: 'deleteMyAccountSignInAgain',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete account permanently`
+  String get deleteMyAccountButton {
+    return Intl.message(
+      'Delete account permanently',
+      name: 'deleteMyAccountButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete account?`
+  String get deleteMyAccountConfirmTitle {
+    return Intl.message(
+      'Delete account?',
+      name: 'deleteMyAccountConfirmTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your account and your data in BlueStar will be deleted now.`
+  String get deleteMyAccountConfirmMessage {
+    return Intl.message(
+      'Your account and your data in BlueStar will be deleted now.',
+      name: 'deleteMyAccountConfirmMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Deleting your account…`
+  String get deleteMyAccountBusy {
+    return Intl.message(
+      'Deleting your account…',
+      name: 'deleteMyAccountBusy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your account has been deleted.`
+  String get deleteMyAccountDone {
+    return Intl.message(
+      'Your account has been deleted.',
+      name: 'deleteMyAccountDone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your account could not be deleted. Please try again later or email support@nauticsensors.com.`
+  String get deleteMyAccountFailed {
+    return Intl.message(
+      'Your account could not be deleted. Please try again later or email support@nauticsensors.com.',
+      name: 'deleteMyAccountFailed',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

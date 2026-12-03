@@ -384,6 +384,63 @@ class MessageLookup extends MessageLookupByLibrary {
     "deleteComment": MessageLookupByLibrary.simpleMessage(
       "Opmerking verwijderen",
     ),
+    "deleteMyAccount": MessageLookupByLibrary.simpleMessage(
+      "Account verwijderen",
+    ),
+    "deleteMyAccountBusy": MessageLookupByLibrary.simpleMessage(
+      "Uw account wordt verwijderd…",
+    ),
+    "deleteMyAccountButton": MessageLookupByLibrary.simpleMessage(
+      "Account definitief verwijderen",
+    ),
+    "deleteMyAccountConfirmMessage": MessageLookupByLibrary.simpleMessage(
+      "Uw account en uw gegevens in BlueStar worden nu verwijderd.",
+    ),
+    "deleteMyAccountConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Account verwijderen?",
+    ),
+    "deleteMyAccountDeletedBoats": MessageLookupByLibrary.simpleMessage(
+      "uw boten met hun namen en instellingen;",
+    ),
+    "deleteMyAccountDeletedId": MessageLookupByLibrary.simpleMessage(
+      "uw NauticSensors ID: uw naam, e-mailadres, telefoonnummer en wachtwoord;",
+    ),
+    "deleteMyAccountDeletedReadings": MessageLookupByLibrary.simpleMessage(
+      "alle metingen, ook de posities van uw boot;",
+    ),
+    "deleteMyAccountDeletedSensors": MessageLookupByLibrary.simpleMessage(
+      "de namen en alarminstellingen van uw sensoren.",
+    ),
+    "deleteMyAccountDeletedTitle": MessageLookupByLibrary.simpleMessage(
+      "Dit verdwijnt",
+    ),
+    "deleteMyAccountDone": MessageLookupByLibrary.simpleMessage(
+      "Uw account is verwijderd.",
+    ),
+    "deleteMyAccountFailed": MessageLookupByLibrary.simpleMessage(
+      "Het verwijderen is niet gelukt. Probeer het later opnieuw of mail naar support@nauticsensors.com.",
+    ),
+    "deleteMyAccountIntro": MessageLookupByLibrary.simpleMessage(
+      "U verwijdert uw BlueStar-account en de gegevens die erbij horen. Dit kan niet ongedaan worden gemaakt.",
+    ),
+    "deleteMyAccountKeptDevices": MessageLookupByLibrary.simpleMessage(
+      "Uw bridges en sensoren blijven van u. Met de QR-code op het label koppelt u ze aan een nieuw account, of doet de nieuwe eigenaar van de boot dat.",
+    ),
+    "deleteMyAccountKeptInvoices": MessageLookupByLibrary.simpleMessage(
+      "Uw facturen bewaren we 7 jaar, omdat de wet dat vraagt.",
+    ),
+    "deleteMyAccountKeptReadings": MessageLookupByLibrary.simpleMessage(
+      "Een bridge die aan blijft staan, blijft metingen versturen. Die horen bij geen account en worden gewist zodra de bridge opnieuw wordt gekoppeld.",
+    ),
+    "deleteMyAccountKeptTitle": MessageLookupByLibrary.simpleMessage(
+      "Dit blijft",
+    ),
+    "deleteMyAccountSharedBoat": MessageLookupByLibrary.simpleMessage(
+      "Gebruikt iemand anders deze boot met een eigen account? Dan blijven de boot, de apparaten en de metingen voor die persoon bestaan. Alleen uw eigen account verdwijnt.",
+    ),
+    "deleteMyAccountSignInAgain": MessageLookupByLibrary.simpleMessage(
+      "Logt u later opnieuw in, ook via Google of Microsoft, dan begint u met een nieuw, leeg account.",
+    ),
     "deleteSelectedNotifications": m9,
     "details": MessageLookupByLibrary.simpleMessage("Details"),
     "deviceList": MessageLookupByLibrary.simpleMessage("Apparatenlijst"),

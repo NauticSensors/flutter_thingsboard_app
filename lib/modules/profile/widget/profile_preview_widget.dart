@@ -11,6 +11,7 @@ import 'package:thingsboard_app/core/usecases/user_details_usecase.dart';
 import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/more/profle_widget.dart';
+import 'package:thingsboard_app/modules/profile/delete_account/delete_account_entry.dart';
 import 'package:thingsboard_app/modules/profile/model/unit_systems.dart';
 import 'package:thingsboard_app/modules/profile/widget/user_delete/user_delete_button.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
@@ -169,6 +170,9 @@ class ProfilePreviewWidget extends HookConsumerWidget {
                 // for your users
                 // if (user.authority != Authority.SYS_ADMIN)
                 //   getDeleteButton(context, ref, user)
+                // BlueStar: a customer deletes their own account through the
+                // NauticSensors backend (App Store guideline 5.1.1(v))
+                DeleteAccountEntry(user: user),
               ],
             ),
           ),
