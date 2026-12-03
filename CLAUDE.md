@@ -44,6 +44,8 @@ fvm dart run intl_utils:generate
 - De app wordt gebouwd met Xcode 27 (iOS 27-SDK) en vraagt minimaal iOS 15.0. Daarvoor is Flutter 3.44.8 of nieuwer nodig: oudere versies roepen `lipo` aan op een manier die Xcode 27 weigert.
 - De app gebruikt de UIScene-levenscyclus (`FlutterSceneDelegate` in `Info-Debug.plist` en `Info-Release.plist`). Plugins en `TbWebAuthHandler` registreren in `AppDelegate.didInitializeImplicitFlutterEngine`; in `didFinishLaunchingWithOptions` is er nog geen venster of `FlutterViewController`.
 - Swift Package Manager staat uit (`flutter: config:` in `pubspec.yaml`); de iOS-plugins komen via CocoaPods. Draai `pod install` met `LANG=en_US.UTF-8`.
+- Pushmeldingen onder UIScene vragen firebase_messaging 16.7 of nieuwer. Oudere versies missen de opstartmelding van de app: dan komt er geen APNs-token en blijft `getInitialMessage()` hangen. `Info.plist` zet Firebase auto-init uit tot het inloggen, en vanaf 16.x registreert de plugin pas bij APNs als auto-init aan staat. Daarom zet `NotificationService.init()` auto-init aan en wacht hij kort op het APNs-token voordat hij het FCM-token vraagt.
+- De simulator-build heeft geen `aps-environment`-entitlement en krijgt dus nooit een APNs-token. Test pushmeldingen op een echte iPhone.
 - De MDI-iconen (`mdi:<naam>` van de server) komen uit `assets/fonts` en `lib/utils/ui/mdi_icons.g.dart`, gemaakt met `tool/generate_mdi_icons.py`.
 
 ## Configuratie
