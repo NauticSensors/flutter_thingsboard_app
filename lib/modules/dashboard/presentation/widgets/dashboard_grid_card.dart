@@ -1,8 +1,10 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:thingsboard_app/constants/assets_path.dart';
 import 'package:thingsboard_app/locator.dart';
+import 'package:thingsboard_app/modules/dashboard/presentation/providers/dashboard_title_translations_provider.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/utils/utils.dart';
@@ -59,16 +61,26 @@ class _DashboardGridCardState extends State<DashboardGridCard> {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6),
               child: Center(
-                child: AutoSizeText(
-                  widget.dashboard.title,
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 14,
-                    height: 20 / 14,
-                  ),
+                // BlueStar: the title in the language of the app.
+                child: Consumer(
+                  builder:
+                      (context, ref, _) => AutoSizeText(
+                        localizedDashboardTitle(
+                          context,
+                          ref
+                              .watch(dashboardTitleTranslationsProvider)
+                              .valueOrNull,
+                          widget.dashboard.title,
+                        ),
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 14,
+                          height: 20 / 14,
+                        ),
+                      ),
                 ),
               ),
             ),
