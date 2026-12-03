@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:thingsboard_app/core/entity/entities_base.dart';
 import 'package:thingsboard_app/core/entity/entity_grid_card.dart';
@@ -6,6 +7,7 @@ import 'package:thingsboard_app/generated/l10n.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/dashboard/domain/pagination/dashboards_pagination_repository.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/controller/dashboard_page_controller.dart';
+import 'package:thingsboard_app/modules/dashboard/presentation/providers/dashboard_title_translations_provider.dart';
 import 'package:thingsboard_app/modules/dashboard/presentation/widgets/dashboard_grid_card.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
 import 'package:thingsboard_app/utils/ui/pagination_widgets/first_page_exception_widget.dart';
@@ -40,7 +42,16 @@ class DashboardsGridWidget extends StatelessWidget {
                   onEntityTap: (dashboard) {
                     dashboardPageCtrl.openDashboard(
                       dashboard.id!.id!,
-                      title: dashboard.title,
+                      // BlueStar: the title in the language of the app, as
+                      // on the card.
+                      title: localizedDashboardTitle(
+                        context,
+                        ProviderScope.containerOf(
+                          context,
+                          listen: false,
+                        ).read(dashboardTitleTranslationsProvider).valueOrNull,
+                        dashboard.title,
+                      ),
                     );
                   },
                   settings: EntityCardSettings(),
