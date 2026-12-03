@@ -384,6 +384,61 @@ class MessageLookup extends MessageLookupByLibrary {
     "delete": MessageLookupByLibrary.simpleMessage("Löschen"),
     "deleteAccount": MessageLookupByLibrary.simpleMessage("Konto löschen"),
     "deleteComment": MessageLookupByLibrary.simpleMessage("Kommentar löschen"),
+    "deleteMyAccount": MessageLookupByLibrary.simpleMessage("Konto löschen"),
+    "deleteMyAccountBusy": MessageLookupByLibrary.simpleMessage(
+      "Ihr Konto wird gelöscht…",
+    ),
+    "deleteMyAccountButton": MessageLookupByLibrary.simpleMessage(
+      "Konto endgültig löschen",
+    ),
+    "deleteMyAccountConfirmMessage": MessageLookupByLibrary.simpleMessage(
+      "Ihr Konto und Ihre Daten in BlueStar werden jetzt gelöscht.",
+    ),
+    "deleteMyAccountConfirmTitle": MessageLookupByLibrary.simpleMessage(
+      "Konto löschen?",
+    ),
+    "deleteMyAccountDeletedBoats": MessageLookupByLibrary.simpleMessage(
+      "Ihre Boote mit ihren Namen und Einstellungen;",
+    ),
+    "deleteMyAccountDeletedId": MessageLookupByLibrary.simpleMessage(
+      "Ihre NauticSensors ID: Ihr Name, Ihre E-Mail-Adresse, Ihre Telefonnummer und Ihr Passwort;",
+    ),
+    "deleteMyAccountDeletedReadings": MessageLookupByLibrary.simpleMessage(
+      "alle Messwerte, auch die Positionen Ihres Bootes;",
+    ),
+    "deleteMyAccountDeletedSensors": MessageLookupByLibrary.simpleMessage(
+      "die Namen und Alarmeinstellungen Ihrer Sensoren.",
+    ),
+    "deleteMyAccountDeletedTitle": MessageLookupByLibrary.simpleMessage(
+      "Das wird gelöscht",
+    ),
+    "deleteMyAccountDone": MessageLookupByLibrary.simpleMessage(
+      "Ihr Konto wurde gelöscht.",
+    ),
+    "deleteMyAccountFailed": MessageLookupByLibrary.simpleMessage(
+      "Ihr Konto konnte nicht gelöscht werden. Bitte versuchen Sie es später erneut oder schreiben Sie an support@nauticsensors.com.",
+    ),
+    "deleteMyAccountIntro": MessageLookupByLibrary.simpleMessage(
+      "Damit löschen Sie Ihr BlueStar-Konto und die zugehörigen Daten. Das lässt sich nicht rückgängig machen.",
+    ),
+    "deleteMyAccountKeptDevices": MessageLookupByLibrary.simpleMessage(
+      "Ihre Bridges und Sensoren gehören weiterhin Ihnen. Mit dem QR-Code auf dem Etikett verbinden Sie sie mit einem neuen Konto, oder der neue Eigner des Bootes tut das.",
+    ),
+    "deleteMyAccountKeptInvoices": MessageLookupByLibrary.simpleMessage(
+      "Ihre Rechnungen bewahren wir 7 Jahre auf, wie es das Gesetz verlangt.",
+    ),
+    "deleteMyAccountKeptReadings": MessageLookupByLibrary.simpleMessage(
+      "Eine Bridge, die eingeschaltet bleibt, sendet weiter Messwerte. Diese gehören zu keinem Konto und werden gelöscht, sobald die Bridge wieder verbunden wird.",
+    ),
+    "deleteMyAccountKeptTitle": MessageLookupByLibrary.simpleMessage(
+      "Das bleibt",
+    ),
+    "deleteMyAccountSharedBoat": MessageLookupByLibrary.simpleMessage(
+      "Nutzt noch jemand dieses Boot mit einem eigenen Konto? Dann bleiben das Boot, die Geräte und die Messwerte für diese Person erhalten. Nur Ihr eigenes Konto wird gelöscht.",
+    ),
+    "deleteMyAccountSignInAgain": MessageLookupByLibrary.simpleMessage(
+      "Wenn Sie sich später wieder anmelden, auch mit Google oder Microsoft, beginnen Sie mit einem neuen, leeren Konto.",
+    ),
     "deleteSelectedNotifications": m9,
     "details": MessageLookupByLibrary.simpleMessage("Details"),
     "deviceList": MessageLookupByLibrary.simpleMessage("Geräteliste"),

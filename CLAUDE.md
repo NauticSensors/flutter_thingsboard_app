@@ -80,6 +80,7 @@ Android-releases worden ondertekend met de keystore uit `android/key.properties`
 | Cache van OAuth-clients | `lib/core/auth/login/provider/oauth_clients_cache.dart`, `oauth_provider.dart` |
 | Profielpagina zonder het blok Beveiliging: tweestapsverificatie en wachtwoord van ThingsBoard gelden niet bij een OAuth-login | `lib/modules/profile/widget/profile_preview_widget.dart`, `BlueStarConstants.showProfileSecurity` |
 | Dashboardtitels in de taal van de app: de tegels op het homescreen en de titel bij het openen; een titel zonder vertaling, zoals de naam van een boot, blijft staan | `lib/modules/dashboard/domain/dashboard_title_translations.dart`, `dashboard_title_translations_provider.dart`, `dashboard_grid_card.dart`, `dashboards_grid.dart` |
+| Account verwijderen (App Store-richtlijn 5.1.1(v)): rode knop onderaan het profiel, alleen voor klantgebruikers; de pagina `/profile/delete-account` zegt wat verdwijnt en wat blijft en roept na bevestiging `DELETE {thingsboardApiEndpoint}/bluestar-app/account` aan met het ThingsBoard-token. De backend (bluestar, `docs/account-deletion.md`) doet het werk; daarna logt de app uit. Zonder app: nauticsensors.com/account-verwijderen | `lib/modules/profile/delete_account/`, `profile_preview_widget.dart`, `profile_routes.dart`, sleutels `deleteMyAccount*` |
 | Sensorscanner (`/ble-scanner`) | `lib/modules/ble/`, `lib/utils/services/ble_scanning/` |
 | Doorverwijzen (`/referral`) | `lib/modules/referral/`, zie `docs/referral-page.md` |
 | Eigen configuratie | `lib/constants/bluestar_constants.dart` |

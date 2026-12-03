@@ -543,5 +543,24 @@
         "type": "String"
       }
     }
-  }
+  },
+  "deleteMyAccount": "Delete account",
+  "deleteMyAccountIntro": "This deletes your BlueStar account and the data that belongs to it. This cannot be undone.",
+  "deleteMyAccountDeletedTitle": "What is deleted",
+  "deleteMyAccountDeletedId": "your NauticSensors ID: your name, email address, phone number and password;",
+  "deleteMyAccountDeletedBoats": "your boats with their names and settings;",
+  "deleteMyAccountDeletedReadings": "all readings, including your boat's positions;",
+  "deleteMyAccountDeletedSensors": "the names and alarm settings of your sensors.",
+  "deleteMyAccountKeptTitle": "What stays",
+  "deleteMyAccountKeptDevices": "Your bridges and sensors are still yours. Scan the QR code on the label to link them to a new account, or the boat's new owner can do so.",
+  "deleteMyAccountKeptReadings": "A bridge that stays switched on keeps sending readings. They belong to no account and are wiped as soon as the bridge is linked again.",
+  "deleteMyAccountKeptInvoices": "We keep your invoices for 7 years, as the law requires.",
+  "deleteMyAccountSharedBoat": "Does someone else use this boat with their own account? Then the boat, the devices and the readings stay for that person. Only your own account is deleted.",
+  "deleteMyAccountSignInAgain": "If you sign in again later, also with Google or Microsoft, you start with a new, empty account.",
+  "deleteMyAccountButton": "Delete account permanently",
+  "deleteMyAccountConfirmTitle": "Delete account?",
+  "deleteMyAccountConfirmMessage": "Your account and your data in BlueStar will be deleted now.",
+  "deleteMyAccountBusy": "Deleting your account…",
+  "deleteMyAccountDone": "Your account has been deleted.",
+  "deleteMyAccountFailed": "Your account could not be deleted. Please try again later or email support@nauticsensors.com."
 }
