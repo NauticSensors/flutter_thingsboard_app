@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
 import 'package:thingsboard_app/config/routes/v2/router_2.dart';
@@ -48,6 +49,11 @@ class NotificationService {
     );
     if (settings.authorizationStatus == AuthorizationStatus.authorized ||
         settings.authorizationStatus == AuthorizationStatus.provisional) {
+      // BlueStar: firebase_messaging 16 registers with APNs only once auto-init
+      // is on, and Info.plist keeps it off until login. Turn it on before
+      // asking for the token, and give iOS a moment to deliver the APNs token.
+      await _configFirebaseMessaging();
+      await _waitForApnsToken();
       await _getAndSaveToken();
 
       _onTokenRefreshSubscription = FirebaseMessaging.instance.onTokenRefresh
@@ -61,11 +67,15 @@ class NotificationService {
                   _saveToken(_fcmToken!);
                 }
               });
+            } else {
+              // BlueStar: the first token can arrive after login, when the
+              // APNs token was late. Save that one too.
+              _fcmToken = token;
+              _saveToken(token);
             }
           });
 
       await _initFlutterLocalNotificationsPlugin();
-      await _configFirebaseMessaging();
       _subscribeOnForegroundMessage();
       await updateNotificationsCount();
     }
@@ -97,7 +107,10 @@ class NotificationService {
       getIt<TbLogger>().debug(
         'NotificationService::logout() removeMobileSession',
       );
-      _tbClient.getUserService().removeMobileSession(_fcmToken!, requestConfig: RequestConfig(ignoreErrors: true));
+      _tbClient.getUserService().removeMobileSession(
+        _fcmToken!,
+        requestConfig: RequestConfig(ignoreErrors: true),
+      );
     }
 
     await _foregroundMessageSubscription?.cancel();
@@ -166,6 +179,25 @@ class NotificationService {
     }
 
     return result;
+  }
+
+  /// iOS only: waits up to [timeout] for the APNs token. Firebase hands out
+  /// no token without it, and iOS delivers it shortly after the app registers.
+  Future<void> _waitForApnsToken({
+    Duration timeout = const Duration(seconds: 5),
+  }) async {
+    if (defaultTargetPlatform != TargetPlatform.iOS) {
+      return;
+    }
+    final deadline = DateTime.now().add(timeout);
+    try {
+      while (await _messaging.getAPNSToken() == null &&
+          DateTime.now().isBefore(deadline)) {
+        await Future<void>.delayed(const Duration(milliseconds: 250));
+      }
+    } catch (e) {
+      _log.debug('NotificationService: no APNs token: $e');
+    }
   }
 
   Future<String?> _resetToken(String? token) async {
