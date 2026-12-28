@@ -172,7 +172,9 @@ class NotificationService {
 
   Future<NotificationSettings> _requestPermission() async {
     _messaging = FirebaseMessaging.instance;
-    final result = await _messaging.requestPermission(provisional: true);
+    // BlueStar: not provisional. iOS then asks nothing, and shows an alarm only
+    // in the notification center, without a banner or a sound.
+    final result = await _messaging.requestPermission();
 
     if (result.authorizationStatus == AuthorizationStatus.denied) {
       return result;
