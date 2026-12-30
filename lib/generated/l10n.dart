@@ -3894,10 +3894,10 @@ class S {
     );
   }
 
-  /// `Switch them on under Settings > Notifications > BlueStar.`
+  /// `You can switch them on under Settings > Notifications > BlueStar.`
   String get notificationsOffWhereIos {
     return Intl.message(
-      'Switch them on under Settings > Notifications > BlueStar.',
+      'You can switch them on under Settings > Notifications > BlueStar.',
       name: 'notificationsOffWhereIos',
       desc: '',
       args: [],
@@ -3909,6 +3909,16 @@ class S {
     return Intl.message(
       'Turn on',
       name: 'notificationsOffButton',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `That's fine`
+  String get notificationsOffAccept {
+    return Intl.message(
+      'That\'s fine',
+      name: 'notificationsOffAccept',
       desc: '',
       args: [],
     );

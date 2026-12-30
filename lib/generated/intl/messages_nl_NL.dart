@@ -684,6 +684,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Meldingssjabloon",
     ),
     "notifications": m18,
+    "notificationsOffAccept": MessageLookupByLibrary.simpleMessage("Prima zo"),
     "notificationsOffButton": MessageLookupByLibrary.simpleMessage("Aanzetten"),
     "notificationsOffText": MessageLookupByLibrary.simpleMessage(
       "U krijgt op deze telefoon geen alarm van uw boot.",
@@ -692,7 +693,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Meldingen staan uit",
     ),
     "notificationsOffWhereIos": MessageLookupByLibrary.simpleMessage(
-      "Zet ze aan bij Instellingen > Meldingen > BlueStar.",
+      "Aanzetten kan bij Instellingen > Meldingen > BlueStar.",
     ),
     "oauth2Client": MessageLookupByLibrary.simpleMessage("OAuth2-client"),
     "openAppSettings": MessageLookupByLibrary.simpleMessage(

@@ -17,4 +17,11 @@ abstract interface class ILocalDatabaseService {
   Future<String?> getInitialAppLink();
 
   Future<void> deleteInitialAppLink();
+
+  /// BlueStar: whether this user said that notifications may stay off.
+  Future<bool> isNotificationsOffAccepted(String userId);
+
+  Future<void> setNotificationsOffAccepted(String userId);
+
+  Future<void> deleteNotificationsOffAccepted(String userId);
 }

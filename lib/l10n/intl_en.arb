@@ -565,6 +565,7 @@
   "deleteMyAccountFailed": "Your account could not be deleted. Please try again later or email support@nauticsensors.com.",
   "notificationsOffTitle": "Notifications are off",
   "notificationsOffText": "You do not get any alarms from your boat on this phone.",
-  "notificationsOffWhereIos": "Switch them on under Settings > Notifications > BlueStar.",
-  "notificationsOffButton": "Turn on"
+  "notificationsOffWhereIos": "You can switch them on under Settings > Notifications > BlueStar.",
+  "notificationsOffButton": "Turn on",
+  "notificationsOffAccept": "That's fine"
 }
