@@ -172,8 +172,10 @@ class NotificationService {
 
   Future<NotificationSettings> _requestPermission() async {
     _messaging = FirebaseMessaging.instance;
-    // BlueStar: not provisional. iOS then asks nothing, and shows an alarm only
-    // in the notification center, without a banner or a sound.
+    // BlueStar: ask for full permission right away. Upstream asks for
+    // provisional permission first, and flutter_local_notifications asks for
+    // full permission after the token is saved. A phone then stays registered
+    // on the server when the user refuses.
     final result = await _messaging.requestPermission();
 
     if (result.authorizationStatus == AuthorizationStatus.denied) {
