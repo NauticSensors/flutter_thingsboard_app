@@ -559,6 +559,7 @@
   "deleteMyAccountFailed": "Het verwijderen is niet gelukt. Probeer het later opnieuw of mail naar support@nauticsensors.com.",
   "notificationsOffTitle": "Meldingen staan uit",
   "notificationsOffText": "U krijgt op deze telefoon geen alarm van uw boot.",
-  "notificationsOffWhereIos": "Zet ze aan bij Instellingen > Meldingen > BlueStar.",
-  "notificationsOffButton": "Aanzetten"
+  "notificationsOffWhereIos": "Aanzetten kan bij Instellingen > Meldingen > BlueStar.",
+  "notificationsOffButton": "Aanzetten",
+  "notificationsOffAccept": "Prima zo"
 }

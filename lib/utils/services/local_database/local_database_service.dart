@@ -45,4 +45,22 @@ class LocalDatabaseService implements ILocalDatabaseService {
   Future<void> deleteInitialAppLink() {
     return storage.deleteItem(DatabaseKeys.initialAppLink);
   }
+
+  String _notificationsOffAcceptedKey(String userId) =>
+      '${DatabaseKeys.notificationsOffAccepted}_$userId';
+
+  @override
+  Future<bool> isNotificationsOffAccepted(String userId) async {
+    return await storage.getItem(_notificationsOffAcceptedKey(userId)) == true;
+  }
+
+  @override
+  Future<void> setNotificationsOffAccepted(String userId) {
+    return storage.setItem(_notificationsOffAcceptedKey(userId), true);
+  }
+
+  @override
+  Future<void> deleteNotificationsOffAccepted(String userId) {
+    return storage.deleteItem(_notificationsOffAcceptedKey(userId));
+  }
 }

@@ -10,14 +10,18 @@ import 'package:thingsboard_app/utils/services/notification_service.dart';
 class _Service extends Mock implements NotificationService {}
 
 void main() {
-  late ValueNotifier<bool?> allowed;
+  late ValueNotifier<bool> off;
+  late _Service service;
   late int opened;
 
   setUp(() {
-    allowed = ValueNotifier(null);
+    off = ValueNotifier(false);
     opened = 0;
-    final service = _Service();
-    when(() => service.notificationsAllowed).thenReturn(allowed);
+    service = _Service();
+    when(() => service.showNotificationsOff).thenReturn(off);
+    when(service.acceptNotificationsOff).thenAnswer((_) async {
+      off.value = false;
+    });
     getIt.registerSingleton<NotificationService>(service);
   });
 
@@ -51,14 +55,8 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('shows nothing while the permission is unknown or given', (
-    tester,
-  ) async {
+  testWidgets('shows nothing when there is nothing to say', (tester) async {
     await show(tester);
-    expect(find.byType(TextButton), findsNothing);
-
-    allowed.value = true;
-    await tester.pumpAndSettle();
     expect(find.byType(TextButton), findsNothing);
     expect(tester.getSize(find.byType(NotificationsOffBanner)).height, 0);
   });
@@ -67,7 +65,7 @@ void main() {
     tester,
   ) async {
     await show(tester);
-    allowed.value = false;
+    off.value = true;
     await tester.pumpAndSettle();
     expect(find.text('Meldingen staan uit'), findsOneWidget);
     expect(
@@ -78,20 +76,30 @@ void main() {
     await tester.tap(find.text('Aanzetten'));
     expect(opened, 1);
 
-    allowed.value = true;
+    off.value = false;
     await tester.pumpAndSettle();
+    expect(find.text('Meldingen staan uit'), findsNothing);
+  });
+
+  testWidgets('goes away when the user is fine without', (tester) async {
+    off.value = true;
+    await show(tester);
+    await tester.tap(find.text('Prima zo'));
+    await tester.pumpAndSettle();
+    verify(service.acceptNotificationsOff).called(1);
+    expect(opened, 0);
     expect(find.text('Meldingen staan uit'), findsNothing);
   });
 
   testWidgets(
     'says the way through the settings on an iPhone',
     (tester) async {
-      allowed.value = false;
+      off.value = true;
       await show(tester);
       expect(
         find.text(
           'U krijgt op deze telefoon geen alarm van uw boot. '
-          'Zet ze aan bij Instellingen > Meldingen > BlueStar.',
+          'Aanzetten kan bij Instellingen > Meldingen > BlueStar.',
         ),
         findsOneWidget,
       );
@@ -104,7 +112,7 @@ void main() {
   ) async {
     await show(tester, below: const _Page());
     final before = tester.state(find.byType(_Page));
-    allowed.value = false;
+    off.value = true;
     await tester.pumpAndSettle();
     expect(tester.state(find.byType(_Page)), same(before));
   });
@@ -121,7 +129,7 @@ void main() {
       tester.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(tester.view.reset);
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      allowed.value = false;
+      off.value = true;
       await show(tester, locale: locale);
       expect(find.text(title), findsOneWidget);
       expect(tester.takeException(), isNull);

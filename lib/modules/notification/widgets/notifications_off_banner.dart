@@ -9,6 +9,9 @@ import 'package:thingsboard_app/utils/services/notification_settings_page.dart';
 
 /// Says that this phone shows no alarms, because the user refused notifications
 /// or switched them off. Without it nobody notices until an alarm is missed.
+///
+/// It is a notice, not a warning: no notifications is a fine choice too. The
+/// user can say so, and then it does not come back.
 class NotificationsOffBanner extends StatelessWidget {
   const NotificationsOffBanner({
     super.key,
@@ -19,10 +22,11 @@ class NotificationsOffBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final service = getIt<NotificationService>();
     return ValueListenableBuilder(
-      valueListenable: getIt<NotificationService>().notificationsAllowed,
-      builder: (context, allowed, _) {
-        if (allowed != false) {
+      valueListenable: service.showNotificationsOff,
+      builder: (context, show, _) {
+        if (!show) {
           return const SizedBox.shrink();
         }
         return Container(
@@ -33,8 +37,8 @@ class NotificationsOffBanner extends StatelessWidget {
             maxHeight: MediaQuery.sizeOf(context).height / 2,
           ),
           decoration: BoxDecoration(
-            color: AppColors.notificationWarning.withValues(alpha: .12),
-            border: Border.all(color: AppColors.notificationWarning),
+            color: AppColors.surfaceLight,
+            border: Border.all(color: AppColors.bordersLight),
             borderRadius: BorderRadius.circular(8),
           ),
           child: SingleChildScrollView(
@@ -46,7 +50,7 @@ class NotificationsOffBanner extends StatelessWidget {
                   children: [
                     const Icon(
                       Icons.notifications_off_outlined,
-                      color: AppColors.notificationWarning,
+                      color: AppColors.iconSecondary,
                     ),
                     Expanded(
                       child: Text(
@@ -70,9 +74,20 @@ class NotificationsOffBanner extends StatelessWidget {
                 ),
                 Align(
                   alignment: AlignmentDirectional.centerEnd,
-                  child: TextButton(
-                    onPressed: openSettings,
-                    child: Text(S.of(context).notificationsOffButton),
+                  // Below each other when the text is too large for one line.
+                  child: OverflowBar(
+                    alignment: MainAxisAlignment.end,
+                    overflowAlignment: OverflowBarAlignment.end,
+                    children: [
+                      TextButton(
+                        onPressed: service.acceptNotificationsOff,
+                        child: Text(S.of(context).notificationsOffAccept),
+                      ),
+                      TextButton(
+                        onPressed: openSettings,
+                        child: Text(S.of(context).notificationsOffButton),
+                      ),
+                    ],
                   ),
                 ),
               ],

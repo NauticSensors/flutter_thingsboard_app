@@ -12,6 +12,7 @@ import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/modules/notification/service/i_notifications_local_service.dart';
 import 'package:thingsboard_app/modules/notification/service/notifications_local_service.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
+import 'package:thingsboard_app/utils/services/local_database/i_local_database_service.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/utils/utils.dart';
 
@@ -31,6 +32,10 @@ class NotificationService {
   /// as that is not known: nobody is logged in, or the question is still open.
   final ValueNotifier<bool?> notificationsAllowed = ValueNotifier(null);
 
+  /// BlueStar: whether the app says that notifications are off. It does so
+  /// until the user answers that this is fine, see [acceptNotificationsOff].
+  final ValueNotifier<bool> showNotificationsOff = ValueNotifier(false);
+
   final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
 
@@ -47,13 +52,19 @@ class NotificationService {
           NotificationService.handleClickOnNotification(message.data);
         });
 
-    final settings = await _requestPermission();
+    // BlueStar: Android asks a second time after one refusal. Not when the user
+    // said that it is fine without notifications.
+    final settings =
+        await _isNotificationsOffAccepted()
+            ? await _messaging.getNotificationSettings()
+            : await _requestPermission();
     _log.debug(
       'Notification authorizationStatus: ${settings.authorizationStatus}',
     );
     // BlueStar: the two branches are methods, because the user can also switch
     // notifications on or off later on, see [checkPermission].
     notificationsAllowed.value = _isAllowed(settings);
+    await _updateShowNotificationsOff();
     if (_isAllowed(settings)) {
       await _signOnPhone();
     } else {
@@ -79,6 +90,7 @@ class NotificationService {
         return;
       }
       notificationsAllowed.value = allowed;
+      await _updateShowNotificationsOff();
       if (allowed) {
         await _signOnPhone();
       } else {
@@ -87,6 +99,45 @@ class NotificationService {
     } catch (e) {
       // The next start of the app signs the phone on or off again.
       _log.debug('NotificationService: could not follow the settings: $e');
+    }
+  }
+
+  /// BlueStar: the user is fine without notifications on this phone. The app
+  /// does not mention it again, also not after a new login. Only when the user
+  /// switches notifications on and they go off later, it says so once more.
+  Future<void> acceptNotificationsOff() async {
+    showNotificationsOff.value = false;
+    final userId = _tbClient.getAuthUser()?.userId;
+    if (userId != null) {
+      await getIt<ILocalDatabaseService>().setNotificationsOffAccepted(userId);
+    }
+  }
+
+  Future<bool> _isNotificationsOffAccepted() async {
+    final userId = _tbClient.getAuthUser()?.userId;
+    try {
+      return userId != null &&
+          await getIt<ILocalDatabaseService>().isNotificationsOffAccepted(
+            userId,
+          );
+    } catch (e) {
+      _log.debug('NotificationService: could not read the answer: $e');
+      return false;
+    }
+  }
+
+  Future<void> _updateShowNotificationsOff() async {
+    final accepted = await _isNotificationsOffAccepted();
+    // After the wait: the user can log out or switch on in the meantime.
+    final allowed = notificationsAllowed.value;
+    showNotificationsOff.value = allowed == false && !accepted;
+    if (allowed == true && accepted) {
+      final userId = _tbClient.getAuthUser()?.userId;
+      if (userId != null) {
+        await getIt<ILocalDatabaseService>().deleteNotificationsOffAccepted(
+          userId,
+        );
+      }
     }
   }
 
@@ -175,6 +226,7 @@ class NotificationService {
   Future<void> logout() async {
     getIt<TbLogger>().debug('NotificationService::logout()');
     notificationsAllowed.value = null;
+    showNotificationsOff.value = false;
     if (_fcmToken != null) {
       getIt<TbLogger>().debug(
         'NotificationService::logout() removeMobileSession',

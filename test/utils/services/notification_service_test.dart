@@ -14,6 +14,8 @@ import 'package:mocktail/mocktail.dart';
 import 'package:thingsboard_app/core/logger/tb_logger.dart';
 import 'package:thingsboard_app/locator.dart';
 import 'package:thingsboard_app/thingsboard_client.dart';
+import 'package:thingsboard_app/utils/services/local_database/i_local_database_service.dart';
+import 'package:thingsboard_app/utils/services/local_database/local_database_service.dart';
 import 'package:thingsboard_app/utils/services/notification_service.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 
@@ -24,6 +26,7 @@ class _Phone extends FirebaseMessagingPlatform {
   String? token = 'token';
   Completer<String?>? slowToken;
   int tokenRequests = 0;
+  int questions = 0;
   final refreshed = StreamController<String>.broadcast();
 
   NotificationSettings get _settings => NotificationSettings(
@@ -71,6 +74,7 @@ class _Phone extends FirebaseMessagingPlatform {
     bool providesAppNotificationSettings = false,
   }) async {
     expect(provisional, isFalse);
+    questions++;
     return _settings;
   }
 
@@ -129,9 +133,29 @@ class _Users extends Fake implements UserService {
 
 class _Client extends Mock implements ThingsboardClient {}
 
+class _User extends Fake implements AuthUser {
+  _User(this.userId);
+
+  @override
+  final String? userId;
+}
+
 class _ClientService extends Mock implements ITbClientService {}
 
-class _Storage extends Mock implements TbStorage<dynamic> {}
+class _Storage extends Fake implements TbStorage<dynamic> {
+  final items = <dynamic, dynamic>{};
+  bool broken = false;
+
+  @override
+  Future<dynamic> getItem(dynamic key, {dynamic defaultValue}) async =>
+      broken ? throw Exception('broken') : items[key];
+
+  @override
+  Future<void> setItem(dynamic key, dynamic value) async => items[key] = value;
+
+  @override
+  Future<void> deleteItem(dynamic key) async => items.remove(key);
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -140,6 +164,8 @@ void main() {
   final phone = _Phone();
   late _Users users;
   late NotificationService service;
+  late _Storage storage;
+  late String userId;
 
   setUpAll(() async {
     FirebaseMessagingPlatform.instance = phone;
@@ -159,20 +185,24 @@ void main() {
       ..autoInit = false
       ..token = 'token'
       ..slowToken = null
-      ..tokenRequests = 0;
+      ..tokenRequests = 0
+      ..questions = 0;
     users = _Users();
     final client = _Client();
     when(client.getUserService).thenReturn(users);
     when(client.getNotificationService).thenThrow(Exception('not needed'));
     final clientService = _ClientService();
     when(() => clientService.client).thenReturn(client);
-    final storage = _Storage();
-    when(() => storage.setItem(any(), any())).thenAnswer((_) async {});
-    when(() => storage.deleteItem(any())).thenAnswer((_) async {});
+    userId = 'user';
+    when(client.getAuthUser).thenAnswer((_) => _User(userId));
+    storage = _Storage();
     getIt
       ..registerSingleton(TbLogger())
       ..registerSingleton<ITbClientService>(clientService)
-      ..registerSingleton<TbStorage>(storage);
+      ..registerSingleton<TbStorage>(storage)
+      ..registerSingleton<ILocalDatabaseService>(
+        LocalDatabaseService(storage: storage, logger: getIt()),
+      );
     service = NotificationService();
   });
 
@@ -269,6 +299,71 @@ void main() {
         users.offline = false;
         await service.init();
         expect(users.phones, isEmpty);
+      });
+
+      test('says that notifications are off until the user is fine', () async {
+        phone.status = AuthorizationStatus.denied;
+        await service.init();
+        expect(service.showNotificationsOff.value, isTrue);
+        expect(phone.questions, 1);
+
+        await service.acceptNotificationsOff();
+        expect(service.showNotificationsOff.value, isFalse);
+
+        // Back in the app, a new start and a new login: no notice, no question.
+        await service.checkPermission();
+        expect(service.showNotificationsOff.value, isFalse);
+        service = NotificationService();
+        await service.init();
+        expect(service.showNotificationsOff.value, isFalse);
+        await service.logout();
+        await service.init();
+        expect(service.showNotificationsOff.value, isFalse);
+        expect(service.notificationsAllowed.value, isFalse);
+        expect(phone.questions, 1);
+      });
+
+      test('says so again when the user does not answer', () async {
+        phone.status = AuthorizationStatus.denied;
+        await service.init();
+        await service.logout();
+        expect(service.showNotificationsOff.value, isFalse);
+        await service.init();
+        expect(service.showNotificationsOff.value, isTrue);
+      });
+
+      test('keeps the answer of one user from the next', () async {
+        phone.status = AuthorizationStatus.denied;
+        await service.init();
+        await service.acceptNotificationsOff();
+        await service.logout();
+
+        userId = 'someone else';
+        await service.init();
+        expect(service.showNotificationsOff.value, isTrue);
+      });
+
+      test('says so once more after on and off again', () async {
+        phone.status = AuthorizationStatus.denied;
+        await service.init();
+        await service.acceptNotificationsOff();
+
+        phone.status = AuthorizationStatus.authorized;
+        service = NotificationService();
+        await service.init();
+        expect(service.showNotificationsOff.value, isFalse);
+        expect(users.phones, contains(phone.token));
+
+        phone.status = AuthorizationStatus.denied;
+        await service.checkPermission();
+        expect(service.showNotificationsOff.value, isTrue);
+      });
+
+      test('still signs the phone on when the storage fails', () async {
+        storage.broken = true;
+        await service.init();
+        expect(service.showNotificationsOff.value, isFalse);
+        expect(users.phones, {'token'});
       });
 
       test('does nothing when nobody is logged in', () async {
