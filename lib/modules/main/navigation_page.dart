@@ -26,6 +26,7 @@ class NavigationPage extends HookConsumerWidget {
     // Handle app lifecycle for notifications
     useOnAppLifecycleStateChange((prev, next) {
       if (next == AppLifecycleState.resumed) {
+        getIt<NotificationService>().checkPermission();
         getIt<NotificationService>().updateNotificationsCount();
       }
     });

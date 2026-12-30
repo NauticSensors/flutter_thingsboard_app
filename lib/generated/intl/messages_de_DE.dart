@@ -686,6 +686,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Benachrichtigungsvorlage",
     ),
     "notifications": m18,
+    "notificationsOffButton": MessageLookupByLibrary.simpleMessage(
+      "Einschalten",
+    ),
+    "notificationsOffText": MessageLookupByLibrary.simpleMessage(
+      "Sie erhalten auf diesem Telefon keine Alarme von Ihrem Boot.",
+    ),
+    "notificationsOffTitle": MessageLookupByLibrary.simpleMessage(
+      "Mitteilungen sind ausgeschaltet",
+    ),
+    "notificationsOffWhereIos": MessageLookupByLibrary.simpleMessage(
+      "Schalten Sie sie unter Einstellungen > Mitteilungen > BlueStar ein.",
+    ),
     "oauth2Client": MessageLookupByLibrary.simpleMessage("OAuth2-Client"),
     "openAppSettings": MessageLookupByLibrary.simpleMessage(
       "App-Einstellungen öffnen",

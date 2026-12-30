@@ -27,6 +27,10 @@ class NotificationService {
 
   String? _fcmToken;
 
+  /// BlueStar: whether this phone shows notifications of the app. Null as long
+  /// as that is not known: nobody is logged in, or the question is still open.
+  final ValueNotifier<bool?> notificationsAllowed = ValueNotifier(null);
+
   final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
 
@@ -47,37 +51,104 @@ class NotificationService {
     _log.debug(
       'Notification authorizationStatus: ${settings.authorizationStatus}',
     );
-    if (settings.authorizationStatus == AuthorizationStatus.authorized ||
-        settings.authorizationStatus == AuthorizationStatus.provisional) {
-      // BlueStar: firebase_messaging 16 registers with APNs only once auto-init
-      // is on, and Info.plist keeps it off until login. Turn it on before
-      // asking for the token, and give iOS a moment to deliver the APNs token.
-      await _configFirebaseMessaging();
-      await _waitForApnsToken();
-      await _getAndSaveToken();
+    // BlueStar: the two branches are methods, because the user can also switch
+    // notifications on or off later on, see [checkPermission].
+    notificationsAllowed.value = _isAllowed(settings);
+    if (_isAllowed(settings)) {
+      await _signOnPhone();
+    } else {
+      await _signOffPhone();
+    }
+  }
 
-      _onTokenRefreshSubscription = FirebaseMessaging.instance.onTokenRefresh
-          .listen((token) {
-            if (_fcmToken != null) {
-              _tbClient.getUserService().removeMobileSession(_fcmToken!).then((
-                _,
-              ) {
-                _fcmToken = token;
-                if (_fcmToken != null) {
-                  _saveToken(_fcmToken!);
-                }
-              });
-            } else {
-              // BlueStar: the first token can arrive after login, when the
-              // APNs token was late. Save that one too.
+  bool _isAllowed(NotificationSettings settings) =>
+      settings.authorizationStatus == AuthorizationStatus.authorized ||
+      settings.authorizationStatus == AuthorizationStatus.provisional;
+
+  /// BlueStar: call this when the app comes back to the front. The user may
+  /// have switched notifications on or off in the settings of the phone.
+  Future<void> checkPermission() async {
+    if (notificationsAllowed.value == null) {
+      return;
+    }
+    try {
+      final allowed = _isAllowed(await _messaging.getNotificationSettings());
+      // Null: the user logged out in the meantime.
+      if (notificationsAllowed.value == null ||
+          notificationsAllowed.value == allowed) {
+        return;
+      }
+      notificationsAllowed.value = allowed;
+      if (allowed) {
+        await _signOnPhone();
+      } else {
+        await _signOffPhone();
+      }
+    } catch (e) {
+      // The next start of the app signs the phone on or off again.
+      _log.debug('NotificationService: could not follow the settings: $e');
+    }
+  }
+
+  Future<void> _signOnPhone() async {
+    // BlueStar: firebase_messaging 16 registers with APNs only once auto-init
+    // is on, and Info.plist keeps it off until login. Turn it on before
+    // asking for the token, and give iOS a moment to deliver the APNs token.
+    await _configFirebaseMessaging();
+    await _waitForApnsToken();
+    await _getAndSaveToken();
+
+    _onTokenRefreshSubscription = FirebaseMessaging.instance.onTokenRefresh
+        .listen((token) {
+          if (_fcmToken != null) {
+            _tbClient.getUserService().removeMobileSession(_fcmToken!).then((
+              _,
+            ) {
               _fcmToken = token;
-              _saveToken(token);
-            }
-          });
+              if (_fcmToken != null) {
+                _saveToken(_fcmToken!);
+              }
+            });
+          } else {
+            // BlueStar: the first token can arrive after login, when the
+            // APNs token was late. Save that one too.
+            _fcmToken = token;
+            _saveToken(token);
+          }
+        });
 
-      await _initFlutterLocalNotificationsPlugin();
-      _subscribeOnForegroundMessage();
-      await updateNotificationsCount();
+    await _initFlutterLocalNotificationsPlugin();
+    _subscribeOnForegroundMessage();
+    await updateNotificationsCount();
+  }
+
+  /// BlueStar: takes this phone off the server, because it shows nothing.
+  /// Google and Apple still accept messages for it, so the server would think
+  /// that the user gets every alarm.
+  Future<void> _signOffPhone() async {
+    await _foregroundMessageSubscription?.cancel();
+    await _onTokenRefreshSubscription?.cancel();
+    // Off: this phone is not on the server, so don't ask Google for a token.
+    // On an iPhone it is off until the phone signs on; Android starts with on.
+    if (!_messaging.isAutoInitEnabled) {
+      return;
+    }
+    try {
+      await _waitForApnsToken();
+      final token = await getToken();
+      // Not false: the user switched notifications on again while this waited.
+      if (token == null || notificationsAllowed.value != false) {
+        return;
+      }
+      await _tbClient.getUserService().removeMobileSession(
+        token,
+        requestConfig: RequestConfig(ignoreErrors: true),
+      );
+      _fcmToken = null;
+      await _messaging.setAutoInitEnabled(false);
+    } catch (e) {
+      // Auto-init is still on: the next start of the app tries again.
+      _log.debug('NotificationService: could not sign off this phone: $e');
     }
   }
 
@@ -103,6 +174,7 @@ class NotificationService {
 
   Future<void> logout() async {
     getIt<TbLogger>().debug('NotificationService::logout()');
+    notificationsAllowed.value = null;
     if (_fcmToken != null) {
       getIt<TbLogger>().debug(
         'NotificationService::logout() removeMobileSession',
