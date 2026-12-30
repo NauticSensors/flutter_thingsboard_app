@@ -556,5 +556,9 @@
   "deleteMyAccountConfirmMessage": "Ihr Konto und Ihre Daten in BlueStar werden jetzt gelöscht.",
   "deleteMyAccountBusy": "Ihr Konto wird gelöscht…",
   "deleteMyAccountDone": "Ihr Konto wurde gelöscht.",
-  "deleteMyAccountFailed": "Ihr Konto konnte nicht gelöscht werden. Bitte versuchen Sie es später erneut oder schreiben Sie an support@nauticsensors.com."
+  "deleteMyAccountFailed": "Ihr Konto konnte nicht gelöscht werden. Bitte versuchen Sie es später erneut oder schreiben Sie an support@nauticsensors.com.",
+  "notificationsOffTitle": "Mitteilungen sind ausgeschaltet",
+  "notificationsOffText": "Sie erhalten auf diesem Telefon keine Alarme von Ihrem Boot.",
+  "notificationsOffWhereIos": "Schalten Sie sie unter Einstellungen > Mitteilungen > BlueStar ein.",
+  "notificationsOffButton": "Einschalten"
 }

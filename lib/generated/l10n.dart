@@ -3873,6 +3873,46 @@ class S {
       args: [],
     );
   }
+
+  /// `Notifications are off`
+  String get notificationsOffTitle {
+    return Intl.message(
+      'Notifications are off',
+      name: 'notificationsOffTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You do not get any alarms from your boat on this phone.`
+  String get notificationsOffText {
+    return Intl.message(
+      'You do not get any alarms from your boat on this phone.',
+      name: 'notificationsOffText',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Switch them on under Settings > Notifications > BlueStar.`
+  String get notificationsOffWhereIos {
+    return Intl.message(
+      'Switch them on under Settings > Notifications > BlueStar.',
+      name: 'notificationsOffWhereIos',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Turn on`
+  String get notificationsOffButton {
+    return Intl.message(
+      'Turn on',
+      name: 'notificationsOffButton',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

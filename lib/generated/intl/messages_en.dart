@@ -655,6 +655,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "Notification template",
     ),
     "notifications": m18,
+    "notificationsOffButton": MessageLookupByLibrary.simpleMessage("Turn on"),
+    "notificationsOffText": MessageLookupByLibrary.simpleMessage(
+      "You do not get any alarms from your boat on this phone.",
+    ),
+    "notificationsOffTitle": MessageLookupByLibrary.simpleMessage(
+      "Notifications are off",
+    ),
+    "notificationsOffWhereIos": MessageLookupByLibrary.simpleMessage(
+      "Switch them on under Settings > Notifications > BlueStar.",
+    ),
     "oauth2Client": MessageLookupByLibrary.simpleMessage("Oauth2 client"),
     "openAppSettings": MessageLookupByLibrary.simpleMessage(
       "Open app settings",

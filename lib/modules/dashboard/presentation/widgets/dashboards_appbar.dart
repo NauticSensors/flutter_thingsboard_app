@@ -4,6 +4,7 @@ import 'package:thingsboard_app/config/routes/router.dart';
 
 import 'package:thingsboard_app/constants/assets_path.dart';
 import 'package:thingsboard_app/locator.dart';
+import 'package:thingsboard_app/modules/notification/widgets/notifications_off_banner.dart';
 import 'package:thingsboard_app/utils/services/tb_client_service/i_tb_client_service.dart';
 import 'package:thingsboard_app/widgets/tb_app_bar.dart';
 
@@ -53,7 +54,9 @@ class DashboardsAppbar extends StatelessWidget {
           if (leading != null) const SizedBox(width: 56),
         ],
       ),
-      body: body,
+      body: Column(
+        children: [const NotificationsOffBanner(), Expanded(child: body)],
+      ),
     );
   }
 }

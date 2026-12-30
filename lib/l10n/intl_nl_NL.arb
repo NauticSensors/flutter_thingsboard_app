@@ -556,5 +556,9 @@
   "deleteMyAccountConfirmMessage": "Uw account en uw gegevens in BlueStar worden nu verwijderd.",
   "deleteMyAccountBusy": "Uw account wordt verwijderd…",
   "deleteMyAccountDone": "Uw account is verwijderd.",
-  "deleteMyAccountFailed": "Het verwijderen is niet gelukt. Probeer het later opnieuw of mail naar support@nauticsensors.com."
+  "deleteMyAccountFailed": "Het verwijderen is niet gelukt. Probeer het later opnieuw of mail naar support@nauticsensors.com.",
+  "notificationsOffTitle": "Meldingen staan uit",
+  "notificationsOffText": "U krijgt op deze telefoon geen alarm van uw boot.",
+  "notificationsOffWhereIos": "Zet ze aan bij Instellingen > Meldingen > BlueStar.",
+  "notificationsOffButton": "Aanzetten"
 }
